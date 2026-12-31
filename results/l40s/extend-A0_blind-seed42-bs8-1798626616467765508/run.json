@@ -1,0 +1,167 @@
+{
+  "arm": "A0_blind",
+  "model_seed": 42,
+  "extension_sampler_seed": 1042,
+  "batch": 8,
+  "sha256": "41acd7a32f8cfdee0bff5708b209b20d8faaf9b95f719bdc4f94378f54c327e6",
+  "action": "extend",
+  "from_run": "experiments/train-A0_blind-seed42-bs8-1798588818995041087",
+  "from_epochs": 3,
+  "optimizer_state": "reinitialised",
+  "baseline_valid_mrr": 0.04880981299572898,
+  "epochs": [
+    {
+      "batches": 4075,
+      "seconds_per_batch": 2.2436777919190183,
+      "mean_loss": 0.564050061746609,
+      "first_loss": 0.6699676513671875,
+      "last_loss": 0.6791576147079468,
+      "epoch": 4,
+      "validation": {
+        "diseases": 154,
+        "pairs": 882,
+        "macro_mrr": 0.04339973691031002,
+        "pair_mrr": 0.07634926822503338,
+        "ap": 0.057067399272773794,
+        "recall@20": 0.11702258692618077,
+        "recall@100": 0.2794433710191084,
+        "hits@1": 0.048752834467120185,
+        "hits@10": 0.1111111111111111,
+        "hits@100": 0.3310657596371882,
+        "blind": {
+          "isolated_pairs": 42,
+          "tied_pairs": 67,
+          "unique_pairs": 815,
+          "unique_diseases": 142,
+          "unique_macro_mrr": 0.04777275362194111
+        },
+        "labels": {
+          "isolated_pairs": 5,
+          "tied_pairs": 7,
+          "unique_pairs": 869,
+          "unique_diseases": 150,
+          "unique_macro_mrr": 0.044629685395338355
+        }
+      }
+    },
+    {
+      "batches": 4075,
+      "seconds_per_batch": 2.243341770567362,
+      "mean_loss": 0.5581642363334726,
+      "first_loss": 0.5092807412147522,
+      "last_loss": 0.5266290903091431,
+      "epoch": 5,
+      "validation": {
+        "diseases": 154,
+        "pairs": 882,
+        "macro_mrr": 0.04508122411776712,
+        "pair_mrr": 0.07550688539671181,
+        "ap": 0.06100890628241955,
+        "recall@20": 0.13292356857702958,
+        "recall@100": 0.3063523991161907,
+        "hits@1": 0.049886621315192746,
+        "hits@10": 0.12585034013605442,
+        "hits@100": 0.36281179138321995,
+        "blind": {
+          "isolated_pairs": 42,
+          "tied_pairs": 67,
+          "unique_pairs": 815,
+          "unique_diseases": 142,
+          "unique_macro_mrr": 0.04993989328078388
+        },
+        "labels": {
+          "isolated_pairs": 5,
+          "tied_pairs": 7,
+          "unique_pairs": 869,
+          "unique_diseases": 150,
+          "unique_macro_mrr": 0.04642725110933763
+        }
+      }
+    }
+  ],
+  "best_epoch": 3,
+  "test": {
+    "indication": {
+      "diseases": 179,
+      "pairs": 1005,
+      "macro_mrr": 0.04027047777042661,
+      "pair_mrr": 0.10217449578137412,
+      "ap": 0.053986863807409906,
+      "recall@20": 0.07918795477013647,
+      "recall@100": 0.2018139749830256,
+      "hits@1": 0.07462686567164178,
+      "hits@10": 0.14427860696517414,
+      "hits@100": 0.30646766169154227,
+      "blind": {
+        "isolated_pairs": 7,
+        "tied_pairs": 54,
+        "unique_pairs": 947,
+        "unique_diseases": 178,
+        "unique_macro_mrr": 0.0416949160272394
+      },
+      "labels": {
+        "isolated_pairs": 2,
+        "tied_pairs": 6,
+        "unique_pairs": 999,
+        "unique_diseases": 178,
+        "unique_macro_mrr": 0.04053072086850571
+      }
+    },
+    "contraindication": {
+      "diseases": 93,
+      "pairs": 1047,
+      "macro_mrr": 0.042596676809411274,
+      "pair_mrr": 0.06920591411396254,
+      "ap": 0.08798714035974088,
+      "recall@20": 0.10863216481319198,
+      "recall@100": 0.24946843006584093,
+      "hits@1": 0.033428844317096466,
+      "hits@10": 0.15281757402101243,
+      "hits@100": 0.4278892072588348,
+      "blind": {
+        "isolated_pairs": 23,
+        "tied_pairs": 36,
+        "unique_pairs": 1011,
+        "unique_diseases": 93,
+        "unique_macro_mrr": 0.04289612841169285
+      },
+      "labels": {
+        "isolated_pairs": 0,
+        "tied_pairs": 6,
+        "unique_pairs": 1029,
+        "unique_diseases": 93,
+        "unique_macro_mrr": 0.0426654460507053
+      }
+    },
+    "off-label use": {
+      "diseases": 91,
+      "pairs": 326,
+      "macro_mrr": 0.01597351537403318,
+      "pair_mrr": 0.023999764370326377,
+      "ap": 0.026462326245587215,
+      "recall@20": 0.05330185687328545,
+      "recall@100": 0.3278891743177458,
+      "hits@1": 0.0,
+      "hits@10": 0.03680981595092025,
+      "hits@100": 0.4171779141104294,
+      "blind": {
+        "isolated_pairs": 0,
+        "tied_pairs": 0,
+        "unique_pairs": 326,
+        "unique_diseases": 91,
+        "unique_macro_mrr": 0.01597351537403318
+      },
+      "labels": {
+        "isolated_pairs": 0,
+        "tied_pairs": 0,
+        "unique_pairs": 326,
+        "unique_diseases": 91,
+        "unique_macro_mrr": 0.01597351537403318
+      }
+    }
+  },
+  "host_peak_mib": 1509,
+  "gpu": "NVIDIA L40S",
+  "allocated_mib": 26174,
+  "reserved_mib": 29414
+}

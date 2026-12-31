@@ -1,0 +1,127 @@
+Run directory /home/ubuntu/biopathnet-v02-20261229/gpu_kit/experiments/train-A0-seed43-bs8-1798652464088659765
+17:41:08   biomedical(
+  #entity: 129283
+  #relation: 30
+  #triplet: 4021787
+)
+17:41:08   #train: 32600, #valid: 5491, #test: 2378
+17:41:08   Preprocess training set
+17:41:08   {'batch_size': 8,
+ 'class': 'core.Engine',
+ 'gpus': [0],
+ 'gradient_interval': 1,
+ 'log_interval': 100,
+ 'logger': 'logging',
+ 'num_worker': 0,
+ 'optimizer': {'amsgrad': False,
+               'betas': (0.9, 0.999),
+               'capturable': False,
+               'class': 'optim.Adam',
+               'differentiable': False,
+               'eps': 1e-08,
+               'foreach': None,
+               'fused': None,
+               'lr': 0.001,
+               'maximize': False,
+               'weight_decay': 0},
+ 'scheduler': None,
+ 'task': {'adversarial_temperature': 1,
+          'class': 'tasks.KnowledgeGraphCompletionBiomed',
+          'criterion': 'bce',
+          'fact_ratio': None,
+          'filtered_ranking': True,
+          'full_batch_eval': True,
+          'margin': 6,
+          'metric': ('mr', 'mrr', 'hits@1', 'hits@3', 'hits@10', 'hits@100',
+                     'hits@20', 'hits@50', 'auroc', 'ap'),
+          'model': {'activation': 'relu',
+                    'aggregate_func': 'pna',
+                    'class': 'model.NBFNet',
+                    'concat_hidden': False,
+                    'dependent': True,
+                    'hidden_dims': [32, 32, 32, 32, 32, 32],
+                    'input_dim': 32,
+                    'layer_norm': True,
+                    'message_func': 'distmult',
+                    'num_beam': 10,
+                    'num_mlp_layer': 2,
+                    'num_relation': tensor(30),
+                    'path_topk': 10,
+                    'remove_one_hop': False,
+                    'short_cut': True,
+                    'symmetric': False},
+          'num_negative': 64,
+          'sample_weight': False,
+          'strict_negative': True},
+ 'test_set': {'class': 'dataset.Subset',
+              'dataset': {'class': 'datasets.biomedical',
+                          'entity_files': None,
+                          'fact_as_train': False,
+                          'files': None,
+                          'include_factgraph': True,
+                          'path': '/home/ubuntu/biopathnet-v02-20261229/gpu_kit/data/A0_cp',
+                          'verbose': 0},
+              'indices': range(4019409, 4021787)},
+ 'train_set': {'class': 'dataset.Subset',
+               'dataset': {'class': 'datasets.biomedical',
+                           'entity_files': None,
+                           'fact_as_train': False,
+                           'files': None,
+                           'include_factgraph': True,
+                           'path': '/home/ubuntu/biopathnet-v02-20261229/gpu_kit/data/A0_cp',
+                           'verbose': 0},
+               'indices': range(3981318, 4013918)},
+ 'valid_set': {'class': 'dataset.Subset',
+               'dataset': {'class': 'datasets.biomedical',
+                           'entity_files': None,
+                           'fact_as_train': False,
+                           'files': None,
+                           'include_factgraph': True,
+                           'path': '/home/ubuntu/biopathnet-v02-20261229/gpu_kit/data/A0_cp',
+                           'verbose': 0},
+               'indices': range(4013918, 4019409)}}
+{"arm": "A0", "model_seed": 43, "split_seed": 42, "batch": 8, "sha256": "0d697cdd994c6c35fc5e1454d85119d20cc47b282ca6b9b183d9d63317f551c7", "action": "train", "torch": "2.0.1+cu118", "cuda": "11.8", "recipe": "lite_supported", "parameters": 466753, "propagation_rows": 4013918, "train_steps_per_epoch": 4075, "candidates": 7870, "load_seconds": 4.912612025000001}
+100 batches, recent mean loss 0.44210
+200 batches, recent mean loss 0.36045
+300 batches, recent mean loss 0.32685
+400 batches, recent mean loss 0.34153
+500 batches, recent mean loss 0.30712
+600 batches, recent mean loss 0.25989
+700 batches, recent mean loss 0.27660
+800 batches, recent mean loss 0.27221
+900 batches, recent mean loss 0.27166
+1000 batches, recent mean loss 0.27257
+1100 batches, recent mean loss 0.27513
+1200 batches, recent mean loss 0.27627
+1300 batches, recent mean loss 0.24389
+1400 batches, recent mean loss 0.23830
+1500 batches, recent mean loss 0.26157
+1600 batches, recent mean loss 0.22592
+1700 batches, recent mean loss 0.24482
+1800 batches, recent mean loss 0.23589
+1900 batches, recent mean loss 0.22238
+2000 batches, recent mean loss 0.23699
+2100 batches, recent mean loss 0.22800
+2200 batches, recent mean loss 0.23257
+2300 batches, recent mean loss 0.21625
+2400 batches, recent mean loss 0.23342
+2500 batches, recent mean loss 0.23300
+2600 batches, recent mean loss 0.21776
+2700 batches, recent mean loss 0.20328
+2800 batches, recent mean loss 0.23468
+2900 batches, recent mean loss 0.21902
+3000 batches, recent mean loss 0.21009
+3100 batches, recent mean loss 0.23790
+3200 batches, recent mean loss 0.22478
+3300 batches, recent mean loss 0.21427
+3400 batches, recent mean loss 0.24541
+3500 batches, recent mean loss 0.20168
+3600 batches, recent mean loss 0.20980
+3700 batches, recent mean loss 0.23701
+3800 batches, recent mean loss 0.20554
+3900 batches, recent mean loss 0.21130
+4000 batches, recent mean loss 0.24138
+epoch 1 validation macro indication MRR 0.423765
+/home/ubuntu/biopathnet-v02-20261229/py310/lib/python3.10/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+{"arm": "A0", "model_seed": 43, "split_seed": 42, "batch": 8, "sha256": "0d697cdd994c6c35fc5e1454d85119d20cc47b282ca6b9b183d9d63317f551c7", "action": "train", "torch": "2.0.1+cu118", "cuda": "11.8", "recipe": "lite_supported", "parameters": 466753, "propagation_rows": 4013918, "train_steps_per_epoch": 4075, "candidates": 7870, "load_seconds": 4.912612025000001, "epochs": [{"batches": 4075, "seconds_per_batch": 2.2020649069251537, "mean_loss": 0.249937125241921, "first_loss": 0.7364098429679871, "last_loss": 0.5728204250335693, "validation": {"diseases": 154, "pairs": 882, "macro_mrr": 0.4237650679798117, "pair_mrr": 0.3730058765586776, "ap": 0.4838309500020237, "recall@20": 0.6274245228371345, "recall@100": 0.7656243137436858, "hits@1": 0.2709750566893424, "hits@10": 0.608843537414966, "hits@100": 0.8140589569160998, "blind": {"isolated_pairs": 42, "tied_pairs": 67, "unique_pairs": 815, "unique_diseases": 142, "unique_macro_mrr": 0.4203171062167221}, "labels": {"isolated_pairs": 5, "tied_pairs": 7, "unique_pairs": 869, "unique_diseases": 150, "unique_macro_mrr": 0.4328529270230742}}}], "checkpoint_bytes": 1877993, "best_epoch": 1, "test": {"indication": {"diseases": 179, "pairs": 1005, "macro_mrr": 0.4064021442612649, "pair_mrr": 0.2846359982445871, "ap": 0.45318565971541436, "recall@20": 0.5619143997722097, "recall@100": 0.6853908404006991, "hits@1": 0.22388059701492538, "hits@10": 0.46368159203980097, "hits@100": 0.727363184079602, "blind": {"isolated_pairs": 7, "tied_pairs": 54, "unique_pairs": 947, "unique_diseases": 178, "unique_macro_mrr": 0.4106092382900909}, "labels": {"isolated_pairs": 2, "tied_pairs": 6, "unique_pairs": 999, "unique_diseases": 178, "unique_macro_mrr": 0.4078531474347546}}, "contraindication": {"diseases": 93, "pairs": 1047, "macro_mrr": 0.44061766743437103, "pair_mrr": 0.21132273930846465, "ap": 0.49711857395982645, "recall@20": 0.5363667527557595, "recall@100": 0.6847252936811511, "hits@1": 0.17574021012416427, "hits@10": 0.2731614135625597, "hits@100": 0.5854823304680038, "blind": {"isolated_pairs": 23, "tied_pairs": 36, "unique_pairs": 1011, "unique_diseases": 93, "unique_macro_mrr": 0.4410571998213044}, "labels": {"isolated_pairs": 0, "tied_pairs": 6, "unique_pairs": 1029, "unique_diseases": 93, "unique_macro_mrr": 0.44088474857175297}}, "off-label use": {"diseases": 91, "pairs": 326, "macro_mrr": 0.4872602970153291, "pair_mrr": 0.39316699596183236, "ap": 0.5227992609898029, "recall@20": 0.7297012511298226, "recall@100": 0.8501232894090037, "hits@1": 0.34355828220858897, "hits@10": 0.6165644171779141, "hits@100": 0.8343558282208589, "blind": {"isolated_pairs": 0, "tied_pairs": 0, "unique_pairs": 326, "unique_diseases": 91, "unique_macro_mrr": 0.4872602970153291}, "labels": {"isolated_pairs": 0, "tied_pairs": 0, "unique_pairs": 326, "unique_diseases": 91, "unique_macro_mrr": 0.4872602970153291}}}, "host_peak_mib": 1510, "gpu": "NVIDIA L40S", "allocated_mib": 26115, "reserved_mib": 29396, "elapsed_seconds": 9018.400659648001}

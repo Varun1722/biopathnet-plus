@@ -1,0 +1,209 @@
+Run directory /home/ubuntu/biopathnet-v02-20261229/gpu_kit/experiments/train-A0-seed42-bs8-1798561575653957177
+16:26:19   biomedical(
+  #entity: 129283
+  #relation: 30
+  #triplet: 4021787
+)
+16:26:19   #train: 32600, #valid: 5491, #test: 2378
+16:26:19   Preprocess training set
+16:26:20   {'batch_size': 8,
+ 'class': 'core.Engine',
+ 'gpus': [0],
+ 'gradient_interval': 1,
+ 'log_interval': 100,
+ 'logger': 'logging',
+ 'num_worker': 0,
+ 'optimizer': {'amsgrad': False,
+               'betas': (0.9, 0.999),
+               'capturable': False,
+               'class': 'optim.Adam',
+               'differentiable': False,
+               'eps': 1e-08,
+               'foreach': None,
+               'fused': None,
+               'lr': 0.001,
+               'maximize': False,
+               'weight_decay': 0},
+ 'scheduler': None,
+ 'task': {'adversarial_temperature': 1,
+          'class': 'tasks.KnowledgeGraphCompletionBiomed',
+          'criterion': 'bce',
+          'fact_ratio': None,
+          'filtered_ranking': True,
+          'full_batch_eval': True,
+          'margin': 6,
+          'metric': ('mr', 'mrr', 'hits@1', 'hits@3', 'hits@10', 'hits@100',
+                     'hits@20', 'hits@50', 'auroc', 'ap'),
+          'model': {'activation': 'relu',
+                    'aggregate_func': 'pna',
+                    'class': 'model.NBFNet',
+                    'concat_hidden': False,
+                    'dependent': True,
+                    'hidden_dims': [32, 32, 32, 32, 32, 32],
+                    'input_dim': 32,
+                    'layer_norm': True,
+                    'message_func': 'distmult',
+                    'num_beam': 10,
+                    'num_mlp_layer': 2,
+                    'num_relation': tensor(30),
+                    'path_topk': 10,
+                    'remove_one_hop': False,
+                    'short_cut': True,
+                    'symmetric': False},
+          'num_negative': 64,
+          'sample_weight': False,
+          'strict_negative': True},
+ 'test_set': {'class': 'dataset.Subset',
+              'dataset': {'class': 'datasets.biomedical',
+                          'entity_files': None,
+                          'fact_as_train': False,
+                          'files': None,
+                          'include_factgraph': True,
+                          'path': '/home/ubuntu/biopathnet-v02-20261229/gpu_kit/data/A0_cp',
+                          'verbose': 0},
+              'indices': range(4019409, 4021787)},
+ 'train_set': {'class': 'dataset.Subset',
+               'dataset': {'class': 'datasets.biomedical',
+                           'entity_files': None,
+                           'fact_as_train': False,
+                           'files': None,
+                           'include_factgraph': True,
+                           'path': '/home/ubuntu/biopathnet-v02-20261229/gpu_kit/data/A0_cp',
+                           'verbose': 0},
+               'indices': range(3981318, 4013918)},
+ 'valid_set': {'class': 'dataset.Subset',
+               'dataset': {'class': 'datasets.biomedical',
+                           'entity_files': None,
+                           'fact_as_train': False,
+                           'files': None,
+                           'include_factgraph': True,
+                           'path': '/home/ubuntu/biopathnet-v02-20261229/gpu_kit/data/A0_cp',
+                           'verbose': 0},
+               'indices': range(4013918, 4019409)}}
+{"arm": "A0", "model_seed": 42, "split_seed": 42, "batch": 8, "sha256": "41acd7a32f8cfdee0bff5708b209b20d8faaf9b95f719bdc4f94378f54c327e6", "action": "train", "torch": "2.0.1+cu118", "cuda": "11.8", "recipe": "lite_supported", "parameters": 466753, "propagation_rows": 4013918, "train_steps_per_epoch": 4075, "candidates": 7870, "load_seconds": 5.020389762999997}
+100 batches, recent mean loss 0.43627
+200 batches, recent mean loss 0.37015
+300 batches, recent mean loss 0.35273
+400 batches, recent mean loss 0.33122
+500 batches, recent mean loss 0.30720
+600 batches, recent mean loss 0.26322
+700 batches, recent mean loss 0.27865
+800 batches, recent mean loss 0.27725
+900 batches, recent mean loss 0.27266
+1000 batches, recent mean loss 0.28403
+1100 batches, recent mean loss 0.27757
+1200 batches, recent mean loss 0.28735
+1300 batches, recent mean loss 0.24519
+1400 batches, recent mean loss 0.25969
+1500 batches, recent mean loss 0.25997
+1600 batches, recent mean loss 0.24654
+1700 batches, recent mean loss 0.25244
+1800 batches, recent mean loss 0.27105
+1900 batches, recent mean loss 0.22410
+2000 batches, recent mean loss 0.24436
+2100 batches, recent mean loss 0.24996
+2200 batches, recent mean loss 0.21898
+2300 batches, recent mean loss 0.24034
+2400 batches, recent mean loss 0.25250
+2500 batches, recent mean loss 0.23975
+2600 batches, recent mean loss 0.24293
+2700 batches, recent mean loss 0.22075
+2800 batches, recent mean loss 0.22744
+2900 batches, recent mean loss 0.23329
+3000 batches, recent mean loss 0.19413
+3100 batches, recent mean loss 0.24513
+3200 batches, recent mean loss 0.23217
+3300 batches, recent mean loss 0.23356
+3400 batches, recent mean loss 0.23416
+3500 batches, recent mean loss 0.19389
+3600 batches, recent mean loss 0.22550
+3700 batches, recent mean loss 0.21482
+3800 batches, recent mean loss 0.20819
+3900 batches, recent mean loss 0.23034
+4000 batches, recent mean loss 0.24864
+epoch 1 validation macro indication MRR 0.442014
+100 batches, recent mean loss 0.20487
+200 batches, recent mean loss 0.20819
+300 batches, recent mean loss 0.19985
+400 batches, recent mean loss 0.21366
+500 batches, recent mean loss 0.22722
+600 batches, recent mean loss 0.21728
+700 batches, recent mean loss 0.21766
+800 batches, recent mean loss 0.20162
+900 batches, recent mean loss 0.18926
+1000 batches, recent mean loss 0.21046
+1100 batches, recent mean loss 0.20038
+1200 batches, recent mean loss 0.21824
+1300 batches, recent mean loss 0.21988
+1400 batches, recent mean loss 0.23143
+1500 batches, recent mean loss 0.20775
+1600 batches, recent mean loss 0.22754
+1700 batches, recent mean loss 0.20136
+1800 batches, recent mean loss 0.21415
+1900 batches, recent mean loss 0.23404
+2000 batches, recent mean loss 0.19489
+2100 batches, recent mean loss 0.21839
+2200 batches, recent mean loss 0.20742
+2300 batches, recent mean loss 0.21753
+2400 batches, recent mean loss 0.20116
+2500 batches, recent mean loss 0.22147
+2600 batches, recent mean loss 0.21812
+2700 batches, recent mean loss 0.20860
+2800 batches, recent mean loss 0.20650
+2900 batches, recent mean loss 0.21216
+3000 batches, recent mean loss 0.20932
+3100 batches, recent mean loss 0.21529
+3200 batches, recent mean loss 0.21505
+3300 batches, recent mean loss 0.23096
+3400 batches, recent mean loss 0.21679
+3500 batches, recent mean loss 0.21564
+3600 batches, recent mean loss 0.18819
+3700 batches, recent mean loss 0.22516
+3800 batches, recent mean loss 0.19390
+3900 batches, recent mean loss 0.17786
+4000 batches, recent mean loss 0.22373
+epoch 2 validation macro indication MRR 0.421854
+100 batches, recent mean loss 0.20094
+200 batches, recent mean loss 0.21445
+300 batches, recent mean loss 0.21056
+400 batches, recent mean loss 0.19254
+500 batches, recent mean loss 0.21425
+600 batches, recent mean loss 0.20794
+700 batches, recent mean loss 0.20251
+800 batches, recent mean loss 0.19070
+900 batches, recent mean loss 0.21455
+1000 batches, recent mean loss 0.20993
+1100 batches, recent mean loss 0.19348
+1200 batches, recent mean loss 0.19321
+1300 batches, recent mean loss 0.21713
+1400 batches, recent mean loss 0.21824
+1500 batches, recent mean loss 0.20043
+1600 batches, recent mean loss 0.19949
+1700 batches, recent mean loss 0.19631
+1800 batches, recent mean loss 0.19128
+1900 batches, recent mean loss 0.18439
+2000 batches, recent mean loss 0.21444
+2100 batches, recent mean loss 0.19352
+2200 batches, recent mean loss 0.22921
+2300 batches, recent mean loss 0.22191
+2400 batches, recent mean loss 0.18982
+2500 batches, recent mean loss 0.22396
+2600 batches, recent mean loss 0.20410
+2700 batches, recent mean loss 0.20008
+2800 batches, recent mean loss 0.17571
+2900 batches, recent mean loss 0.19364
+3000 batches, recent mean loss 0.18083
+3100 batches, recent mean loss 0.21044
+3200 batches, recent mean loss 0.19119
+3300 batches, recent mean loss 0.18390
+3400 batches, recent mean loss 0.20352
+3500 batches, recent mean loss 0.19330
+3600 batches, recent mean loss 0.19441
+3700 batches, recent mean loss 0.17992
+3800 batches, recent mean loss 0.20472
+3900 batches, recent mean loss 0.19629
+4000 batches, recent mean loss 0.19230
+epoch 3 validation macro indication MRR 0.441749
+/home/ubuntu/biopathnet-v02-20261229/py310/lib/python3.10/site-packages/torch/_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+{"arm": "A0", "model_seed": 42, "split_seed": 42, "batch": 8, "sha256": "41acd7a32f8cfdee0bff5708b209b20d8faaf9b95f719bdc4f94378f54c327e6", "action": "train", "torch": "2.0.1+cu118", "cuda": "11.8", "recipe": "lite_supported", "parameters": 466753, "propagation_rows": 4013918, "train_steps_per_epoch": 4075, "candidates": 7870, "load_seconds": 5.020389762999997, "epochs": [{"batches": 4075, "seconds_per_batch": 2.222728670468466, "mean_loss": 0.25689787612553755, "first_loss": 0.6554279327392578, "last_loss": 0.3422611355781555, "validation": {"diseases": 154, "pairs": 882, "macro_mrr": 0.44201410085766674, "pair_mrr": 0.4050281545958213, "ap": 0.4976061283347464, "recall@20": 0.6576890825937974, "recall@100": 0.7705080213059647, "hits@1": 0.30612244897959184, "hits@10": 0.6111111111111112, "hits@100": 0.7936507936507936, "blind": {"isolated_pairs": 42, "tied_pairs": 67, "unique_pairs": 815, "unique_diseases": 142, "unique_macro_mrr": 0.43952241812201087}, "labels": {"isolated_pairs": 5, "tied_pairs": 7, "unique_pairs": 869, "unique_diseases": 150, "unique_macro_mrr": 0.45062619141958277}}}, {"batches": 4075, "seconds_per_batch": 2.2224712324426994, "mean_loss": 0.21135810271454003, "first_loss": 0.21982672810554504, "last_loss": 0.04179571568965912, "validation": {"diseases": 154, "pairs": 882, "macro_mrr": 0.4218538199649216, "pair_mrr": 0.3544589278800914, "ap": 0.49555285678530675, "recall@20": 0.641868817050286, "recall@100": 0.7907372730937324, "hits@1": 0.22108843537414966, "hits@10": 0.6247165532879818, "hits@100": 0.8537414965986394, "blind": {"isolated_pairs": 42, "tied_pairs": 67, "unique_pairs": 815, "unique_diseases": 142, "unique_macro_mrr": 0.4272586224634093}, "labels": {"isolated_pairs": 5, "tied_pairs": 7, "unique_pairs": 869, "unique_diseases": 150, "unique_macro_mrr": 0.43313720506418196}}}, {"batches": 4075, "seconds_per_batch": 2.2224015912412267, "mean_loss": 0.20063674089070296, "first_loss": 0.2844611704349518, "last_loss": 0.3972541093826294, "validation": {"diseases": 154, "pairs": 882, "macro_mrr": 0.4417489140212761, "pair_mrr": 0.3753448686930346, "ap": 0.5064491592432142, "recall@20": 0.6213576754846555, "recall@100": 0.7514117406025412, "hits@1": 0.264172335600907, "hits@10": 0.6156462585034014, "hits@100": 0.800453514739229, "blind": {"isolated_pairs": 42, "tied_pairs": 67, "unique_pairs": 815, "unique_diseases": 142, "unique_macro_mrr": 0.4505657027885077}, "labels": {"isolated_pairs": 5, "tied_pairs": 7, "unique_pairs": 869, "unique_diseases": 150, "unique_macro_mrr": 0.4534062059229541}}}], "checkpoint_bytes": 1877993, "best_epoch": 1, "test": {"indication": {"diseases": 179, "pairs": 1005, "macro_mrr": 0.4294869075954216, "pair_mrr": 0.3368878644085773, "ap": 0.47932570254860096, "recall@20": 0.5639870478809719, "recall@100": 0.7116023269703848, "hits@1": 0.27064676616915423, "hits@10": 0.49651741293532337, "hits@100": 0.7681592039800995, "blind": {"isolated_pairs": 7, "tied_pairs": 54, "unique_pairs": 947, "unique_diseases": 178, "unique_macro_mrr": 0.43164422541241826}, "labels": {"isolated_pairs": 2, "tied_pairs": 6, "unique_pairs": 999, "unique_diseases": 178, "unique_macro_mrr": 0.4310848146704738}}, "contraindication": {"diseases": 93, "pairs": 1047, "macro_mrr": 0.4590134123160646, "pair_mrr": 0.19223211623533504, "ap": 0.5077188490146073, "recall@20": 0.5275253921370221, "recall@100": 0.6727046625815726, "hits@1": 0.15950334288443171, "hits@10": 0.2559694364851958, "hits@100": 0.542502387774594, "blind": {"isolated_pairs": 23, "tied_pairs": 36, "unique_pairs": 1011, "unique_diseases": 93, "unique_macro_mrr": 0.4594221523913733}, "labels": {"isolated_pairs": 0, "tied_pairs": 6, "unique_pairs": 1029, "unique_diseases": 93, "unique_macro_mrr": 0.45930874910996194}}, "off-label use": {"diseases": 91, "pairs": 326, "macro_mrr": 0.6430959724032559, "pair_mrr": 0.6202712104156402, "ap": 0.653263411864104, "recall@20": 0.7252747252747253, "recall@100": 0.8482743447029162, "hits@1": 0.6042944785276073, "hits@10": 0.6533742331288344, "hits@100": 0.843558282208589, "blind": {"isolated_pairs": 0, "tied_pairs": 0, "unique_pairs": 326, "unique_diseases": 91, "unique_macro_mrr": 0.6430959724032559}, "labels": {"isolated_pairs": 0, "tied_pairs": 0, "unique_pairs": 326, "unique_diseases": 91, "unique_macro_mrr": 0.6430959724032559}}}, "host_peak_mib": 1523, "gpu": "NVIDIA L40S", "allocated_mib": 26110, "reserved_mib": 29304, "elapsed_seconds": 27239.496623038}

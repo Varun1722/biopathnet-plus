@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "class": "biomedical",
+    "path": "/home/ubuntu/biopathnet-v02-20261229/gpu_kit/data/A0_cp",
+    "include_factgraph": true,
+    "verbose": 0
+  },
+  "task": {
+    "class": "KnowledgeGraphCompletionBiomed",
+    "model": {
+      "class": "NBFNet",
+      "input_dim": 32,
+      "hidden_dims": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "message_func": "distmult",
+      "aggregate_func": "pna",
+      "short_cut": true,
+      "layer_norm": true,
+      "dependent": true,
+      "symmetric": false
+    },
+    "criterion": "bce",
+    "num_negative": 64,
+    "strict_negative": true,
+    "adversarial_temperature": 1,
+    "sample_weight": false,
+    "heterogeneous_negative": true,
+    "heterogeneous_evaluation": true,
+    "full_batch_eval": true,
+    "train2_in_factgraph": false
+  },
+  "optimizer": {
+    "class": "Adam",
+    "lr": 0.001
+  },
+  "engine": {
+    "gpus": [
+      0
+    ],
+    "batch_size": 8
+  },
+  "train": {
+    "num_epoch": 3
+  },
+  "metric": "macro_indication_mrr"
+}
