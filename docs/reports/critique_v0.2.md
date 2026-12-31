@@ -97,6 +97,8 @@ StatReview and MLReview both raised that seed 42 ran 3 epochs per model and seed
 
 ## 7. Not done
 
+The ordered list with costs, and the steps to restore the laptop-only files, are in [../FIXES_BEFORE_SUBMISSION.md](../FIXES_BEFORE_SUBMISSION.md).
+
 Needs a GPU (or a full forward pass of the real model):
 
 1. **Inference-time ablation**: A0's trained weights with the label edges dropped at test time. This needs no training and is the most informative missing analysis, because it separates "the model reads the labels" from "a model trained without them is a different model". Our hand layer code is validated only for an edge-less node and one relation, so it cannot do this.

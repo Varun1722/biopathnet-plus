@@ -8,3 +8,10 @@ data/
 gpu_kit/data/
 gpu_kit/vendor/
 *.tar.gz
+.cache/
+# laptop-only files restored from the private drive copy (see docs/FIXES_BEFORE_SUBMISSION.md); never commit them
+docs/reports/medic_audit_*
+scripts/watch-*
+gpu_kit/controls/area_donors.txt
+gpu_kit/controls/common_*.json
+gpu_kit/controls/protocol_*
