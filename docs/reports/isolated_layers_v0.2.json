@@ -1,0 +1,38 @@
+{
+  "A0/seed42": {
+    "constant_logit": -0.529649019241333,
+    "hand_minus_saved": 4.172325134277344e-07,
+    "isolated_drugs": 6,
+    "median_logit_other_drugs": -4.352664947509766,
+    "median_logit_test_positives": -0.9941086769104004,
+    "share_of_diseases_above_90th_percentile": 1.0,
+    "spread_over_diseases": 0.0
+  },
+  "A0/seed43": {
+    "constant_logit": -0.6193875670433044,
+    "hand_minus_saved": 1.1920928955078125e-07,
+    "isolated_drugs": 6,
+    "median_logit_other_drugs": -4.653809070587158,
+    "median_logit_test_positives": -2.252329111099243,
+    "share_of_diseases_above_90th_percentile": 1.0,
+    "spread_over_diseases": 0.0
+  },
+  "A0_blind/seed42": {
+    "constant_logit": -0.37208428978919983,
+    "hand_minus_saved": 2.9802322387695312e-08,
+    "isolated_drugs": 130,
+    "median_logit_other_drugs": -1.1466580629348755,
+    "median_logit_test_positives": 0.4941878616809845,
+    "share_of_diseases_above_90th_percentile": 0.0,
+    "spread_over_diseases": 0.0
+  },
+  "A0_blind/seed43": {
+    "constant_logit": 0.053213439881801605,
+    "hand_minus_saved": 1.1920928955078125e-07,
+    "isolated_drugs": 130,
+    "median_logit_other_drugs": -1.2815756797790527,
+    "median_logit_test_positives": 0.49425432085990906,
+    "share_of_diseases_above_90th_percentile": 0.0446927374301676,
+    "spread_over_diseases": 0.0
+  }
+}

@@ -318,6 +318,8 @@ def failure_cases(data, ctrl, drugs, diseases, names):
 
 
 def main():
+    if not COHORT.exists():
+        raise SystemExit(f"Missing {COHORT.relative_to(ROOT)}. The data files are not in the repository (see the README, section 'What is not included, and why'); this script needs them.")
     data = {(arm, s, rel): load(arm, s, rel) for arm in ARMS for s in SEEDS for rel in RELS}
     z0 = data[("A0", 42, "indication")]
     diseases, drugs = z0["diseases"], z0["drugs"]

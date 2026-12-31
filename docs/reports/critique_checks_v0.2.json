@@ -1,0 +1,810 @@
+{
+  "ranking_function_matches_brute_force": true,
+  "baselines_reproduced": {
+    "popularity": 0.03848644843095136,
+    "similar_disease_top10": 0.3423316337033219
+  },
+  "tie_convention_macro_mrr": {
+    "A0/seed42": {
+      "pessimistic": 0.4295,
+      "mid": 0.4302,
+      "optimistic": 0.4342
+    },
+    "A0/seed43": {
+      "pessimistic": 0.4064,
+      "mid": 0.4071,
+      "optimistic": 0.4112
+    },
+    "A0_blind/seed42": {
+      "pessimistic": 0.0403,
+      "mid": 0.0403,
+      "optimistic": 0.0403
+    },
+    "A0_blind/seed43": {
+      "pessimistic": 0.0259,
+      "mid": 0.0259,
+      "optimistic": 0.0259
+    },
+    "popularity": {
+      "pessimistic": 0.0385,
+      "mid": 0.0389,
+      "optimistic": 0.0395
+    },
+    "gene-overlap rule": {
+      "pessimistic": 0.3423,
+      "mid": 0.3483,
+      "optimistic": 0.4818
+    },
+    "label-free: overlap count": {
+      "pessimistic": 0.0079,
+      "mid": 0.0114,
+      "optimistic": 0.1927
+    },
+    "label-free: overlap / sqrt(drug targets)": {
+      "pessimistic": 0.006,
+      "mid": 0.0066,
+      "optimistic": 0.165
+    },
+    "label-free: IDF-weighted overlap": {
+      "pessimistic": 0.0116,
+      "mid": 0.0136,
+      "optimistic": 0.1749
+    },
+    "label-free: two-hop (neighbour genes weigh 0.5)": {
+      "pessimistic": 0.0051,
+      "mid": 0.0058,
+      "optimistic": 0.1136
+    }
+  },
+  "pair_level_mrr_pessimistic": {
+    "A0/seed42": 0.3369,
+    "A0/seed43": 0.2846,
+    "A0_blind/seed42": 0.1022,
+    "A0_blind/seed43": 0.0346,
+    "popularity": 0.1179,
+    "gene-overlap rule": 0.3881,
+    "label-free: overlap count": 0.0067,
+    "label-free: overlap / sqrt(drug targets)": 0.0051,
+    "label-free: IDF-weighted overlap": 0.0104,
+    "label-free: two-hop (neighbour genes weigh 0.5)": 0.003
+  },
+  "label_free_vs_blind": {
+    "overlap count": {
+      "macro_mrr": 0.0079,
+      "minus_A0_blind": -0.0252,
+      "ci95": [
+        -0.0361,
+        -0.0148
+      ],
+      "diseases_scoring_above_blind": 17
+    },
+    "overlap / sqrt(drug targets)": {
+      "macro_mrr": 0.006,
+      "minus_A0_blind": -0.027,
+      "ci95": [
+        -0.038,
+        -0.0169
+      ],
+      "diseases_scoring_above_blind": 18
+    },
+    "IDF-weighted overlap": {
+      "macro_mrr": 0.0116,
+      "minus_A0_blind": -0.0215,
+      "ci95": [
+        -0.0319,
+        -0.0113
+      ],
+      "diseases_scoring_above_blind": 20
+    },
+    "two-hop (neighbour genes weigh 0.5)": {
+      "macro_mrr": 0.0051,
+      "minus_A0_blind": -0.028,
+      "ci95": [
+        -0.0388,
+        -0.0181
+      ],
+      "diseases_scoring_above_blind": 13
+    }
+  },
+  "clusters": {
+    "each disease on its own (the paper)": {
+      "clusters": 179,
+      "largest": 1,
+      "singletons": 179,
+      "A0 minus A0_blind": {
+        "difference": 0.3849,
+        "ci95": [
+          0.3196,
+          0.4493
+        ]
+      },
+      "A0_blind minus popularity": {
+        "difference": -0.0054,
+        "ci95": [
+          -0.0166,
+          0.006
+        ]
+      },
+      "A0 minus gene-overlap rule": {
+        "difference": 0.0756,
+        "ci95": [
+          0.0263,
+          0.1259
+        ]
+      }
+    },
+    "share any test drug": {
+      "clusters": 14,
+      "largest": 149,
+      "singletons": 8,
+      "A0 minus A0_blind": {
+        "difference": 0.3849,
+        "ci95": [
+          0.181,
+          0.7128
+        ]
+      },
+      "A0_blind minus popularity": {
+        "difference": -0.0054,
+        "ci95": [
+          -0.0094,
+          0.0129
+        ]
+      },
+      "A0 minus gene-overlap rule": {
+        "difference": 0.0756,
+        "ci95": [
+          0.0431,
+          0.3317
+        ]
+      }
+    },
+    "share a test drug that treats 5 or fewer test diseases": {
+      "clusters": 102,
+      "largest": 55,
+      "singletons": 88,
+      "A0 minus A0_blind": {
+        "difference": 0.3849,
+        "ci95": [
+          0.2865,
+          0.5442
+        ]
+      },
+      "A0_blind minus popularity": {
+        "difference": -0.0054,
+        "ci95": [
+          -0.0125,
+          0.0064
+        ]
+      },
+      "A0 minus gene-overlap rule": {
+        "difference": 0.0756,
+        "ci95": [
+          0.0232,
+          0.1574
+        ]
+      }
+    },
+    "directly linked in the disease graph": {
+      "clusters": 92,
+      "largest": 37,
+      "singletons": 71,
+      "A0 minus A0_blind": {
+        "difference": 0.3849,
+        "ci95": [
+          0.3162,
+          0.4612
+        ]
+      },
+      "A0_blind minus popularity": {
+        "difference": -0.0054,
+        "ci95": [
+          -0.0244,
+          0.0121
+        ]
+      },
+      "A0 minus gene-overlap rule": {
+        "difference": 0.0756,
+        "ci95": [
+          -0.0084,
+          0.1465
+        ]
+      }
+    },
+    "test-drug sets overlap (Jaccard 0.5 or more)": {
+      "clusters": 80,
+      "largest": 23,
+      "singletons": 46,
+      "A0 minus A0_blind": {
+        "difference": 0.3849,
+        "ci95": [
+          0.2531,
+          0.5005
+        ]
+      },
+      "A0_blind minus popularity": {
+        "difference": -0.0054,
+        "ci95": [
+          -0.0303,
+          0.0161
+        ]
+      },
+      "A0 minus gene-overlap rule": {
+        "difference": 0.0756,
+        "ci95": [
+          -0.0187,
+          0.1601
+        ]
+      }
+    }
+  },
+  "pair_level": {
+    "pairs": 1005,
+    "mean_reciprocal_rank": {
+      "A0": 0.3108,
+      "A0_blind": 0.0684,
+      "popularity": 0.1179,
+      "gene-overlap rule": 0.3881
+    },
+    "clusters": {
+      "each disease on its own (the paper)": {
+        "A0 minus A0_blind": {
+          "difference": 0.2424,
+          "ci95": [
+            0.173,
+            0.3236
+          ]
+        },
+        "A0_blind minus popularity": {
+          "difference": -0.0495,
+          "ci95": [
+            -0.0754,
+            -0.0215
+          ]
+        },
+        "A0 minus gene-overlap rule": {
+          "difference": -0.0774,
+          "ci95": [
+            -0.1618,
+            0.0098
+          ]
+        }
+      },
+      "share any test drug": {
+        "A0 minus A0_blind": {
+          "difference": 0.2424,
+          "ci95": [
+            0.0856,
+            0.5933
+          ]
+        },
+        "A0_blind minus popularity": {
+          "difference": -0.0495,
+          "ci95": [
+            -0.0522,
+            0.0139
+          ]
+        },
+        "A0 minus gene-overlap rule": {
+          "difference": -0.0774,
+          "ci95": [
+            -0.0883,
+            0.3126
+          ]
+        }
+      },
+      "share a test drug that treats 5 or fewer test diseases": {
+        "A0 minus A0_blind": {
+          "difference": 0.2424,
+          "ci95": [
+            0.1564,
+            0.4859
+          ]
+        },
+        "A0_blind minus popularity": {
+          "difference": -0.0495,
+          "ci95": [
+            -0.068,
+            0.0032
+          ]
+        },
+        "A0 minus gene-overlap rule": {
+          "difference": -0.0774,
+          "ci95": [
+            -0.2191,
+            -0.0003
+          ]
+        }
+      },
+      "directly linked in the disease graph": {
+        "A0 minus A0_blind": {
+          "difference": 0.2424,
+          "ci95": [
+            0.1598,
+            0.3597
+          ]
+        },
+        "A0_blind minus popularity": {
+          "difference": -0.0495,
+          "ci95": [
+            -0.0964,
+            0.006
+          ]
+        },
+        "A0 minus gene-overlap rule": {
+          "difference": -0.0774,
+          "ci95": [
+            -0.2052,
+            0.0672
+          ]
+        }
+      },
+      "test-drug sets overlap (Jaccard 0.5 or more)": {
+        "A0 minus A0_blind": {
+          "difference": 0.2424,
+          "ci95": [
+            0.1248,
+            0.368
+          ]
+        },
+        "A0_blind minus popularity": {
+          "difference": -0.0495,
+          "ci95": [
+            -0.1079,
+            0.0081
+          ]
+        },
+        "A0 minus gene-overlap rule": {
+          "difference": -0.0774,
+          "ci95": [
+            -0.2139,
+            0.1131
+          ]
+        }
+      }
+    }
+  },
+  "novelty": {
+    "by_nearest_training_disease_drug_set_jaccard": {
+      "0 to 0.2": {
+        "diseases": 33,
+        "share_of_pairs": 0.128,
+        "A0": 0.0194,
+        "A0_blind": 0.013,
+        "popularity": 0.0025,
+        "gene-overlap rule": 0.0059
+      },
+      "0.2 to 0.5": {
+        "diseases": 26,
+        "share_of_pairs": 0.129,
+        "A0": 0.0889,
+        "A0_blind": 0.0539,
+        "popularity": 0.0299,
+        "gene-overlap rule": 0.0742
+      },
+      "0.5 to 0.8": {
+        "diseases": 22,
+        "share_of_pairs": 0.172,
+        "A0": 0.3701,
+        "A0_blind": 0.0289,
+        "popularity": 0.0398,
+        "gene-overlap rule": 0.2742
+      },
+      "0.8 to 1": {
+        "diseases": 98,
+        "share_of_pairs": 0.57,
+        "A0": 0.6502,
+        "A0_blind": 0.0353,
+        "popularity": 0.0526,
+        "gene-overlap rule": 0.5421
+      }
+    },
+    "diseases_with_jaccard_0.8_or_more": 98,
+    "share_of_pairs_with_jaccard_0.8_or_more": 0.57
+  },
+  "test_set_shape": {
+    "distinct_positive_sets": 104,
+    "diseases_with_one_test_drug": 58,
+    "diseases_holding_half_of_the_pairs": 25
+  },
+  "haematological_by_name_vs_other": {
+    "haematological": {
+      "diseases": 33,
+      "pairs": 335,
+      "A0": 0.2778,
+      "A0_blind": 0.0783,
+      "popularity": 0.1206,
+      "gene-overlap rule": 0.3077,
+      "A0 minus rule": {
+        "difference": -0.0298,
+        "ci95": [
+          -0.1349,
+          0.0801
+        ]
+      }
+    },
+    "other": {
+      "diseases": 146,
+      "pairs": 670,
+      "A0": 0.4496,
+      "A0_blind": 0.0229,
+      "popularity": 0.0199,
+      "gene-overlap rule": 0.3502,
+      "A0 minus rule": {
+        "difference": 0.0994,
+        "ci95": [
+          0.0438,
+          0.1556
+        ]
+      }
+    }
+  },
+  "corticosteroids_by_name": {
+    "steroid_drugs_among_candidates": 56,
+    "test_pairs": 156,
+    "diseases_with_one": 21,
+    "outside_those_diseases": {
+      "A0": 0.4401,
+      "A0_blind": 0.0185,
+      "popularity": 0.0083,
+      "gene-overlap rule": 0.3389,
+      "A0 minus A0_blind": {
+        "difference": 0.4216,
+        "ci95": [
+          0.3536,
+          0.4908
+        ]
+      }
+    }
+  },
+  "neoplasm_like_diseases_still_in_training": {
+    "diseases": 81,
+    "indication_pairs": 615,
+    "all_training_diseases_with_an_indication": 1001
+  },
+  "edge_less_drugs": [
+    {
+      "drug": "Climbazole",
+      "test_pairs": 1,
+      "diseases": [
+        "seborrheic keratosis"
+      ]
+    },
+    {
+      "drug": "Clortermine",
+      "test_pairs": 0,
+      "diseases": []
+    },
+    {
+      "drug": "Padeliporfin",
+      "test_pairs": 1,
+      "diseases": [
+        "prostate adenocarcinoma"
+      ]
+    },
+    {
+      "drug": "Trepibutone",
+      "test_pairs": 0,
+      "diseases": []
+    },
+    {
+      "drug": "Hexamidine",
+      "test_pairs": 0,
+      "diseases": []
+    },
+    {
+      "drug": "Sivelestat",
+      "test_pairs": 0,
+      "diseases": []
+    }
+  ],
+  "rule_variants": {
+    "validation_macro_mrr": {
+      "top3 count": 0.2864,
+      "top3 jaccard": 0.3746,
+      "top5 count": 0.2758,
+      "top5 jaccard": 0.3737,
+      "top10 count": 0.2601,
+      "top10 jaccard": 0.3679,
+      "top20 count": 0.2369,
+      "top20 jaccard": 0.3639,
+      "top50 count": 0.2237,
+      "top50 jaccard": 0.353
+    },
+    "chosen_on_validation": "top3 jaccard",
+    "per_disease_macro_mrr_of_chosen": [
+      0.000127,
+      1.0,
+      1.0,
+      0.062745,
+      1.0,
+      1.0,
+      1.0,
+      0.000127,
+      1.0,
+      1.0,
+      1.0,
+      0.000127,
+      0.041762,
+      0.03304,
+      0.000127,
+      0.000127,
+      0.750032,
+      0.000127,
+      0.066667,
+      1.0,
+      0.000127,
+      0.071944,
+      0.022157,
+      0.678815,
+      0.000127,
+      0.366709,
+      0.000127,
+      0.000127,
+      0.023894,
+      0.229913,
+      0.000127,
+      1.0,
+      0.000127,
+      1.0,
+      0.366126,
+      1.0,
+      0.5,
+      1.0,
+      0.860005,
+      0.000127,
+      1.0,
+      0.750032,
+      0.000127,
+      1.0,
+      0.000127,
+      1.0,
+      0.000127,
+      1.0,
+      0.06917,
+      1.0,
+      0.000127,
+      1.0,
+      0.904774,
+      1.0,
+      1.0,
+      0.013984,
+      0.011098,
+      1.0,
+      0.000127,
+      0.000127,
+      1.0,
+      0.000127,
+      1.0,
+      0.860005,
+      1.0,
+      0.000127,
+      0.000127,
+      0.000127,
+      0.000127,
+      1.0,
+      0.000127,
+      0.000127,
+      0.666709,
+      0.666709,
+      0.958333,
+      0.000127,
+      1.0,
+      0.800025,
+      0.000127,
+      1.0,
+      0.000127,
+      1.0,
+      0.000127,
+      1.0,
+      1.0,
+      0.000127,
+      0.857161,
+      0.333418,
+      0.000127,
+      0.7895,
+      0.000127,
+      0.000127,
+      1.0,
+      0.000127,
+      1.0,
+      0.000127,
+      0.750032,
+      0.333418,
+      1.0,
+      0.000127,
+      0.06917,
+      0.000127,
+      1.0,
+      1.0,
+      0.000127,
+      0.000127,
+      1.0,
+      0.000127,
+      0.000127,
+      0.000127,
+      0.000127,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.000127,
+      0.047619,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.1,
+      0.333333,
+      1.0,
+      0.000127,
+      1.0,
+      1.0,
+      0.000127,
+      1.0,
+      0.000127,
+      0.000127,
+      1.0,
+      0.000127,
+      0.000127,
+      1.0,
+      0.000127,
+      0.111111,
+      0.000127,
+      0.160271,
+      1.0,
+      1.0,
+      0.000127,
+      1.0,
+      0.000127,
+      0.000127,
+      0.000127,
+      0.000127,
+      1.0,
+      0.111111,
+      1.0,
+      1.0,
+      0.000127,
+      1.0,
+      0.500064,
+      1.0,
+      0.025266,
+      1.0,
+      1.0,
+      0.500064,
+      0.000127,
+      0.000127,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "test_macro_mrr_of_chosen": 0.524,
+    "test_pair_mrr_of_chosen": 0.6023,
+    "A0 minus chosen (per disease)": {
+      "difference": -0.1061,
+      "ci95": [
+        -0.1521,
+        -0.0616
+      ]
+    },
+    "A0 minus chosen (per pair)": {
+      "difference": -0.2915,
+      "ci95": [
+        -0.3792,
+        -0.1946
+      ]
+    }
+  },
+  "training_labels_with_another_label_of_the_same_disease": 0.9894,
+  "known_examples": [
+    {
+      "disease": "HER2 positive breast carcinoma",
+      "drug": "trastuzumab",
+      "rule": 7866,
+      "A0_seed42": 76,
+      "A0_seed43": 2193,
+      "A0_blind_seed42": 1099,
+      "A0_blind_seed43": 732
+    },
+    {
+      "disease": "HER2 positive breast carcinoma",
+      "drug": "pertuzumab",
+      "rule": 7866,
+      "A0_seed42": 2522,
+      "A0_seed43": 7526,
+      "A0_blind_seed42": 2016,
+      "A0_blind_seed43": 1070
+    },
+    {
+      "disease": "non-small cell lung carcinoma (disease)",
+      "drug": "gefitinib",
+      "rule": 7850,
+      "A0_seed42": 1441,
+      "A0_seed43": 130,
+      "A0_blind_seed42": 224,
+      "A0_blind_seed43": 97
+    },
+    {
+      "disease": "pancreatic adenocarcinoma",
+      "drug": "gemcitabine",
+      "rule": 7866,
+      "A0_seed42": 954,
+      "A0_seed43": 1250,
+      "A0_blind_seed42": 105,
+      "A0_blind_seed43": 40
+    },
+    {
+      "disease": "brain glioblastoma",
+      "drug": "temozolomide",
+      "rule": 7869,
+      "A0_seed42": 467,
+      "A0_seed43": 754,
+      "A0_blind_seed42": 222,
+      "A0_blind_seed43": 1121
+    },
+    {
+      "disease": "chronic myelogenous leukemia, BCR-ABL1 positive",
+      "drug": "imatinib",
+      "rule": 7861,
+      "A0_seed42": 2,
+      "A0_seed43": 2,
+      "A0_blind_seed42": 1,
+      "A0_blind_seed43": 1
+    },
+    {
+      "disease": "ovarian cancer",
+      "drug": "cisplatin",
+      "rule": 1,
+      "A0_seed42": 1,
+      "A0_seed43": 1,
+      "A0_blind_seed42": 47,
+      "A0_blind_seed43": 47
+    },
+    {
+      "disease": "non-Hodgkin lymphoma",
+      "drug": "rituximab",
+      "rule": 3,
+      "A0_seed42": 5,
+      "A0_seed43": 3,
+      "A0_blind_seed42": 2783,
+      "A0_blind_seed43": 2517
+    }
+  ],
+  "mean_training_loss_per_epoch": {
+    "extend-A0_blind-seed42": [
+      0.564,
+      0.558
+    ],
+    "train-A0-seed42": [
+      0.257,
+      0.211,
+      0.201
+    ],
+    "train-A0-seed43": [
+      0.25
+    ],
+    "train-A0_blind-seed42": [
+      0.605,
+      0.581,
+      0.57
+    ],
+    "train-A0_blind-seed43": [
+      0.602
+    ]
+  }
+}
