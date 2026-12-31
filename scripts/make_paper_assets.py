@@ -22,7 +22,7 @@ GENERATED, FIGURES = PAPER / "generated", PAPER / "figures"
 GENERATED.mkdir(parents=True, exist_ok=True)
 FIGURES.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
-COLORS = {"A0": "#1f6fb4", "A0-blind": "#d9822b", "Popularity": "#9a9a9a", "Gene-overlap rule": "#5a5a5a"}
+COLORS = {"A0": "#1f6fb4", "A0-blind": "#d9822b", "Popularity": "#9a9a9a", "Gene-overlap rule": "#5a5a5a", "Rule tuned on validation": "#2b2b2b"}
 
 
 def num(x, plus=False, digits=3):
@@ -140,7 +140,7 @@ for key, label in (("drug has 0 training indications", "UseZero"), ("10 or more"
     add(f"{label}PairsPct", f"{100 * row['pairs'] / J['routes']['test_pairs']:.0f}")
     for m, name in (("A0/pooled", "Azero"), ("similar_disease_top10", "Rule"), ("popularity", "Pop")):
         add(f"{label}{name}", num(row[m]["pair_mrr"], digits=2 if "10" in key else 3))
-add("TestPairs", str(J["routes"]["test_pairs"]))
+add("TestPairs", f"{J['routes']['test_pairs']:,}".replace(",", "{,}"))
 
 controls = json.loads((ROOT / "gpu_kit/controls/baselines.json").read_text())["indication"]
 add("RelativeDirect", f"{100 * controls['pairs_with_drug_labelled_on_ontology_N1']:.0f}")
@@ -149,6 +149,12 @@ add("RelativeTwo", f"{100 * controls['pairs_with_drug_labelled_on_ontology_N1_N2
 # edge-less drugs
 hub = J["hubs_and_isolation"]
 top_blind = [x["diseases"] for x in hub["hubs"]["A0_blind/seed42"]["most_frequent_in_top10"][:4]]
+assert [x["drug"] for x in hub["hubs"]["A0_blind/seed42"]["most_frequent_in_top10"][:4]] == ["Betamethasone", "Methylprednisolone", "Triamcinolone", "Dexamethasone"]  # the text names them
+blind_b = hub["hubs"]["A0_blind/seed43"]["most_frequent_in_top10"]
+assert [x["drug"] for x in blind_b[:5]] == ["Sorafenib", "Methylprednisolone", "Betamethasone", "Triamcinolone", "Prednisone"]  # the text names them
+add("BlindTopFirstB", str(blind_b[0]["diseases"]))
+add("BlindTopSecondB", str(blind_b[1]["diseases"]))
+add("BlindTopFifthB", str(blind_b[4]["diseases"]))
 add("BlindTopLow", str(min(top_blind)))
 add("BlindTopHigh", str(max(top_blind)))
 add("Candidates", f"{hub['candidates']:,}".replace(",", "{,}"))
@@ -189,6 +195,106 @@ add("Params", f"{records[('A0', 42)]['parameters']:,}".replace(",", "{,}"))
 add("TorchVersion", records[("A0", 42)]["torch"].split("+")[0])
 add("CudaVersion", records[("A0", 42)]["cuda"])
 add("GpuName", records[("A0", 42)]["gpu"])
+
+# ---------- checks added after the independent review (scripts/critique_checks.py and scripts/check_isolated_layers.py) ----------
+K = json.loads((ROOT / "docs/reports/critique_checks_v0.2.json").read_text())
+L = json.loads((ROOT / "docs/reports/isolated_layers_v0.2.json").read_text())
+ALONE, LINKED, OVERLAP = "each disease on its own (the paper)", "directly linked in the disease graph", "test-drug sets overlap (Jaccard 0.5 or more)"
+CONTRASTS = (("A0 minus A0_blind", "Hone"), ("A0_blind minus popularity", "Htwo"), ("A0 minus gene-overlap rule", "Hthree"))
+
+
+def ci_text(d, digits=3):
+    return f"{num(d['ci95'][0], digits=digits)} to {num(d['ci95'][1], digits=digits)}"
+
+
+def cell(d):
+    return f"{num(d['difference'], True)} ({ci_text(d)})"
+
+
+pair = K["pair_level"]
+for key, name in (("A0", "PairAzero"), ("A0_blind", "PairBlind"), ("popularity", "PairPop"), ("gene-overlap rule", "PairRule")):
+    add(name, num(pair["mean_reciprocal_rank"][key]))
+for key, name in CONTRASTS:
+    add(f"Pair{name}Diff", num(pair["clusters"][ALONE][key]["difference"], True))
+    add(f"Pair{name}CI", ci_text(pair["clusters"][ALONE][key]))
+for scheme, label in ((LINKED, "Linked"), (OVERLAP, "Overlap")):
+    add(f"Clusters{label}", str(K["clusters"][scheme]["clusters"]))
+    for key, name in CONTRASTS:
+        add(f"{name}Cluster{label}CI", ci_text(K["clusters"][scheme][key]))
+        add(f"Pair{name}Cluster{label}CI", ci_text(pair["clusters"][scheme][key]))
+shape = K["test_set_shape"]
+add("DistinctSets", str(shape["distinct_positive_sets"]))
+add("SingleDrugDiseases", str(shape["diseases_with_one_test_drug"]))
+add("HalfPairsDiseases", str(shape["diseases_holding_half_of_the_pairs"]))
+add("NeoTrainDiseases", str(K["neoplasm_like_diseases_still_in_training"]["diseases"]))
+add("NeoTrainPairs", str(K["neoplasm_like_diseases_still_in_training"]["indication_pairs"]))
+add("OtherLabelShare", f"{100 * K['training_labels_with_another_label_of_the_same_disease']:.0f}")
+TRAIN_LABELS = {"indications": 7073, "contraindications": 23637, "off-label uses": 1890}  # train2.txt; the text states the same counts
+assert sum(TRAIN_LABELS.values()) == 32600
+add("ContraSharePct", f"{100 * TRAIN_LABELS['contraindications'] / 32600:.0f}")
+add("TrainLabels", "32{,}600")
+for key, name in (("indications", "TrainIndications"), ("contraindications", "TrainContra"), ("off-label uses", "TrainOff")):
+    add(name, f"{TRAIN_LABELS[key]:,}".replace(",", "{,}"))
+trastuzumab = next(r for r in K["known_examples"] if r["drug"].lower() == "trastuzumab")
+add("TrastuzumabRankA", f"{trastuzumab['A0_seed42']:,}".replace(",", "{,}"))
+add("TrastuzumabRankB", f"{trastuzumab['A0_seed43']:,}".replace(",", "{,}"))
+label_free = K["label_free_vs_blind"]
+add("LabelFreeLow", num(min(v["macro_mrr"] for v in label_free.values())))
+add("LabelFreeHigh", num(max(v["macro_mrr"] for v in label_free.values())))
+add("LabelFreeAboveBlind", str(max(v["diseases_scoring_above_blind"] for v in label_free.values())))
+tuned = K["rule_variants"]
+assert tuned["chosen_on_validation"] == "top3 jaccard"  # the text describes this variant
+add("TunedRuleMean", num(tuned["test_macro_mrr_of_chosen"]))
+add("TunedRulePair", num(tuned["test_pair_mrr_of_chosen"]))
+add("TunedRuleValidation", num(tuned["validation_macro_mrr"]["top3 jaccard"]))
+add("RuleValidation", num(tuned["validation_macro_mrr"]["top10 count"]))
+for key, name in (("A0 minus chosen (per disease)", "TunedDiff"), ("A0 minus chosen (per pair)", "TunedPairDiff")):
+    add(name, num(tuned[key]["difference"], True))
+    add(name.replace("Diff", "CI"), ci_text(tuned[key]))
+ties = K["tie_convention_macro_mrr"]
+add("TieShift", f"{max(ties[k]['mid'] - ties[k]['pessimistic'] for k in ('A0/seed42', 'A0/seed43', 'A0_blind/seed42', 'A0_blind/seed43', 'popularity')):.4f}")
+add("TieShiftRule", f"{ties['gene-overlap rule']['mid'] - ties['gene-overlap rule']['pessimistic']:.3f}")
+add("RuleOptimistic", num(ties["gene-overlap rule"]["optimistic"], digits=2))
+novelty = K["novelty"]["by_nearest_training_disease_drug_set_jaccard"]
+for bin_, label in (("0 to 0.2", "NearZero"), ("0.8 to 1", "NearHigh")):
+    add(f"{label}Diseases", str(novelty[bin_]["diseases"]))
+    add(f"{label}PairsPct", f"{100 * novelty[bin_]['share_of_pairs']:.0f}")
+    for m, name in (("A0", "Azero"), ("A0_blind", "Blind"), ("popularity", "Pop"), ("gene-overlap rule", "Rule")):
+        add(f"{label}{name}", num(novelty[bin_][m], digits=3 if label == "NearZero" else 2))
+steroids = K["corticosteroids_by_name"]
+add("SteroidDiseases", str(steroids["diseases_with_one"]))
+add("SteroidPairs", str(steroids["test_pairs"]))
+outside = steroids["outside_those_diseases"]
+add("OutsideBlind", num(outside["A0_blind"], digits=4))
+add("OutsidePop", num(outside["popularity"], digits=4))
+add("OutsideHoneDiff", num(outside["A0 minus A0_blind"]["difference"], True))
+add("OutsideHoneCI", ci_text(outside["A0 minus A0_blind"]))
+heme = K["haematological_by_name_vs_other"]
+add("HemeDiseases", str(heme["haematological"]["diseases"]))
+add("HemeRuleDiff", num(heme["haematological"]["A0 minus rule"]["difference"], True))
+add("HemeRuleCI", ci_text(heme["haematological"]["A0 minus rule"]))
+add("SolidRuleDiff", num(heme["other"]["A0 minus rule"]["difference"], True))
+add("SolidRuleCI", ci_text(heme["other"]["A0 minus rule"]))
+loss = K["mean_training_loss_per_epoch"]
+add("LossAzeroFirst", num(loss["train-A0-seed42"][0]))
+add("LossAzeroLast", num(loss["train-A0-seed42"][-1]))
+add("LossBlindFirst", num(loss["train-A0_blind-seed42"][0]))
+add("LossBlindThird", num(loss["train-A0_blind-seed42"][-1]))
+add("LossBlindFifth", num(loss["extend-A0_blind-seed42"][-1]))
+for suffix, seed in SEEDS.items():
+    add(f"BlindPopSpearman{suffix}", num(bp[f"A0_blind/seed{seed}"]["spearman_of_agnostic_ranking_with_popularity"], digits=2))
+    add(f"IsoConst{suffix}", num(L[f"A0/seed{seed}"]["constant_logit"], digits=2))
+    add(f"IsoOthers{suffix}", num(L[f"A0/seed{seed}"]["median_logit_other_drugs"], digits=1))
+    add(f"IsoBlindConst{suffix}", num(L[f"A0_blind/seed{seed}"]["constant_logit"], digits=2))
+    add(f"IsoBlindOthers{suffix}", num(L[f"A0_blind/seed{seed}"]["median_logit_other_drugs"], digits=1))
+assert all(v["spread_over_diseases"] == 0 for v in L.values())
+add("IsoHandDiff", f"${max(v['hand_minus_saved'] for v in L.values()) * 1e7:.1f}\\times10^{{-7}}$")
+add("IsoAboveNinety", f"{100 * min(L[f'A0/seed{s}']['share_of_diseases_above_90th_percentile'] for s in SEEDS.values()):.0f}")
+add("IsoBlindDrugs", str(L["A0_blind/seed42"]["isolated_drugs"]))
+add("IsoBlindAboveNinety", f"{100 * max(L[f'A0_blind/seed{s}']['share_of_diseases_above_90th_percentile'] for s in SEEDS.values()):.0f}")
+edge_less = K["edge_less_drugs"]
+assert {x["drug"] for x in edge_less if x["test_pairs"]} == {"Climbazole", "Padeliporfin"}  # the text names them
+add("IsoPositiveDrugs", str(sum(1 for x in edge_less if x["test_pairs"])))
 
 (GENERATED / "numbers.tex").write_text("% Generated by scripts/make_paper_assets.py. Do not edit.\n" + "".join(
     f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()))
@@ -289,11 +395,48 @@ for rel, label in (("indication", "Indication"), ("contraindication", "Contraind
 write("table_relations.tex", ["\\begin{tabular}{lcccc}", "\\toprule", "Relation & Diseases & \\Afull & \\Ablind & MRR difference \\\\", "\\midrule", *rows,
                               "\\bottomrule", "\\end{tabular}"])
 
+rows = [f"{name} & {uses} & {a} & {b} \\\\" for name, uses, a, b in (
+    ("\\Afull{}", "edges and targets", macros["AzeroMeanPooled"], macros["PairAzero"]),
+    ("\\Ablind{}", "targets only", macros["BlindMeanPooled"], macros["PairBlind"]),
+    ("Popularity", "yes", macros["PopMean"], macros["PairPop"]),
+    ("Gene-overlap rule (10 diseases, gene count)", "yes", macros["RuleMean"], macros["PairRule"]),
+    ("Same rule, chosen on validation diseases (3 diseases, Jaccard)", "yes", macros["TunedRuleMean"], macros["TunedRulePair"]),
+    ("Drug targets that are genes of the disease", "no", num(label_free["overlap count"]["macro_mrr"]), num(K["pair_level_mrr_pessimistic"]["label-free: overlap count"])))]
+write("table_methods.tex", ["\\begin{tabular}{lccc}", "\\toprule", "Method & Uses training labels & MRR per disease & MRR per pair \\\\", "\\midrule", *rows,
+                            "\\bottomrule", "\\end{tabular}"])
+
+SCHEMES = ((ALONE, "Each disease alone"), (LINKED, "Linked diseases together"), (OVERLAP, "Overlapping drug sets together"))
+rows = []
+for title, source in (("MRR per disease (primary)", K["clusters"]), ("MRR per pair", pair["clusters"])):
+    rows.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{title}}}}} \\\\")
+    for key, label in (("A0 minus A0_blind", "\\Afull{} minus \\Ablind"), ("A0_blind minus popularity", "\\Ablind{} minus popularity"),
+                       ("A0 minus gene-overlap rule", "\\Afull{} minus gene-overlap rule")):
+        rows.append(f"{label} & " + " & ".join(cell(source[s][key]) for s, _ in SCHEMES) + " \\\\")
+    if title.startswith("MRR per disease"):
+        rows.append("\\midrule")
+write("table_sensitivity.tex", ["\\begin{tabular}{lccc}", "\\toprule", "Difference in MRR (95\\% interval) & " + " & ".join(l for _, l in SCHEMES) + " \\\\", "\\midrule",
+                                *rows, "\\bottomrule", "\\end{tabular}"])
+
+rows = []
+for bin_, label in (("0 to 0.2", "Below 0.2 (no similar disease)"), ("0.2 to 0.5", "0.2 to 0.5"), ("0.5 to 0.8", "0.5 to 0.8"), ("0.8 to 1", "0.8 or more (near copy)")):
+    r = novelty[bin_]
+    rows.append(f"{label} & {r['diseases']} & {100 * r['share_of_pairs']:.0f}\\% & " + " & ".join(f"{r[m]:.3f}" for m in ("A0", "A0_blind", "popularity", "gene-overlap rule")) + " \\\\")
+write("table_novelty.tex", ["\\begin{tabular}{lccccccc}", "\\toprule",
+                            "Most similar training disease & Diseases & Test pairs & \\Afull & \\Ablind & Popularity & Rule \\\\", "\\midrule", *rows,
+                            "\\bottomrule", "\\end{tabular}"])
+
+rows = [f"{tex(r['disease'][0].upper() + r['disease'][1:])} & {r['drug'].capitalize()} & {r['A0_seed42']:,} & {r['A0_seed43']:,} & {r['A0_blind_seed42']:,} & "
+        f"{r['A0_blind_seed43']:,} & {r['rule']:,} \\\\" for r in K["known_examples"]]
+write("table_cases_known.tex", ["\\begin{tabular}{>{\\raggedright\\arraybackslash}p{4.3cm}lrrrrr}", "\\toprule",
+                                "Disease & Drug & \\Afull{} s42 & \\Afull{} s43 & \\Ablind{} s42 & \\Ablind{} s43 & Rule \\\\", "\\midrule", *rows,
+                                "\\bottomrule", "\\end{tabular}"])
+
 # ---------- figures ----------
 pooled = {"A0": np.mean(list(means["Azero"].values()), axis=0), "A0-blind": np.mean(list(means["Blind"].values()), axis=0),
-          "Popularity": ctrl["popularity"], "Gene-overlap rule": ctrl["similar_disease_top10"]}
-fig, ax = plt.subplots(figsize=(5.2, 3.0))
-names = ["Popularity", "A0-blind", "Gene-overlap rule", "A0"]
+          "Popularity": ctrl["popularity"], "Gene-overlap rule": ctrl["similar_disease_top10"],
+          "Rule tuned on validation": np.array(K["rule_variants"]["per_disease_macro_mrr_of_chosen"])}
+fig, ax = plt.subplots(figsize=(6.2, 3.0))
+names = ["Popularity", "A0-blind", "Gene-overlap rule", "A0", "Rule tuned on validation"]
 for i, name in enumerate(names):
     v = pooled[name]
     lo, hi = boot_ci(v)
@@ -303,19 +446,21 @@ for i, (key, arm) in enumerate((("Blind", "A0-blind"), ("Azero", "A0"))):
     xs = names.index(arm)
     for offset, seed in ((-0.12, 42), (0.12, 43)):
         ax.plot(xs + offset, means[key][seed].mean(), "o", color="white", mec="black", ms=3.5, zorder=5)
-ax.set_xticks(range(4), names)
+ax.set_xticks(range(len(names)), [n.replace("Gene-overlap rule", "Gene-overlap\nrule").replace("Rule tuned on validation", "Rule tuned on\nvalidation") for n in names])
 ax.set_ylabel("Mean reciprocal rank (179 test diseases)")
-ax.set_ylim(0, 0.55)
+ax.set_ylim(0, 0.65)
 fig.tight_layout()
-fig.savefig(FIGURES / "fig_main.pdf")
+fig.savefig(FIGURES / "fig_main.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 
 items = [("A0 minus A0-blind", ind["indication/pooled"]["mrr"]),
          ("A0 minus A0-blind\n(drugs with unique neighbourhoods)", J["unique_neighbourhood"]["A0 minus A0_blind/pooled"]),
          ("A0 minus A0-blind\n(six edge-less drugs removed)", sens["A0 minus A0_blind (pooled)"]),
+         ("A0-blind minus popularity", ctl["pooled"]["mrr: A0_blind minus popularity"]),
          ("A0 minus gene-overlap rule", ctl["pooled"]["mrr: A0 minus similar_disease_top10"]),
-         ("A0-blind minus popularity", ctl["pooled"]["mrr: A0_blind minus popularity"])]
-fig, ax = plt.subplots(figsize=(5.4, 2.7))
+         ("A0 minus gene-overlap rule\n(each pair counts once)", pair["clusters"][ALONE]["A0 minus gene-overlap rule"]),
+         ("A0 minus rule chosen on\nvalidation diseases", tuned["A0 minus chosen (per disease)"])]
+fig, ax = plt.subplots(figsize=(5.6, 3.6))
 for i, (label, d) in enumerate(reversed(items)):
     ax.plot(d["ci95"], [i, i], color="black", lw=1.6)
     ax.plot(d["difference"], i, "o", color="black", ms=4)
@@ -323,9 +468,9 @@ for i, (label, d) in enumerate(reversed(items)):
 ax.axvline(0, color="#b00020", lw=1, ls="--")
 ax.set_yticks(range(len(items)), [label for label, _ in reversed(items)])
 ax.set_xlabel("Difference in MRR (95% interval)")
-ax.set_xlim(-0.08, 0.6)
+ax.set_xlim(-0.22, 0.62)
 fig.tight_layout()
-fig.savefig(FIGURES / "fig_forest.pdf")
+fig.savefig(FIGURES / "fig_forest.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 
 fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.9), gridspec_kw={"width_ratios": [3, 4]})
@@ -345,7 +490,7 @@ axes[1].set_xlabel("Diseases the drug treats in training", fontsize=8)
 axes[1].set_title("By how often the drug is used", fontsize=9)
 axes[0].legend(fontsize=7, frameon=False, loc="upper right")
 fig.tight_layout()
-fig.savefig(FIGURES / "fig_routes.pdf")
+fig.savefig(FIGURES / "fig_routes.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 
 fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.7), gridspec_kw={"width_ratios": [1, 1.2]})
@@ -366,6 +511,6 @@ axes[1].bar(0, 0, color=COLORS["A0"], label="Six drugs removed")
 axes[1].legend(fontsize=7, frameon=False, loc="upper left")
 axes[1].set_ylim(0, 0.7)
 fig.tight_layout()
-fig.savefig(FIGURES / "fig_isolated.pdf")
+fig.savefig(FIGURES / "fig_isolated.pdf", metadata={"CreationDate": None})
 plt.close(fig)
 print("wrote", len(macros), "macros,", len(list(GENERATED.glob('table_*.tex'))), "tables,", len(list(FIGURES.glob('*.pdf'))), "figures")

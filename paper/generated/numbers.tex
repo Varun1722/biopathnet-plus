@@ -117,9 +117,12 @@
 \newcommand{\UseManyAzero}{0.33}
 \newcommand{\UseManyRule}{0.59}
 \newcommand{\UseManyPop}{0.27}
-\newcommand{\TestPairs}{1005}
+\newcommand{\TestPairs}{1{,}005}
 \newcommand{\RelativeDirect}{20}
 \newcommand{\RelativeTwo}{48}
+\newcommand{\BlindTopFirstB}{108}
+\newcommand{\BlindTopSecondB}{92}
+\newcommand{\BlindTopFifthB}{75}
 \newcommand{\BlindTopLow}{162}
 \newcommand{\BlindTopHigh}{166}
 \newcommand{\Candidates}{7{,}870}
@@ -151,3 +154,97 @@
 \newcommand{\TorchVersion}{2.0.1}
 \newcommand{\CudaVersion}{11.8}
 \newcommand{\GpuName}{NVIDIA L40S}
+\newcommand{\PairAzero}{0.311}
+\newcommand{\PairBlind}{0.068}
+\newcommand{\PairPop}{0.118}
+\newcommand{\PairRule}{0.388}
+\newcommand{\PairHoneDiff}{$+$0.242}
+\newcommand{\PairHoneCI}{0.173 to 0.324}
+\newcommand{\PairHtwoDiff}{$-$0.050}
+\newcommand{\PairHtwoCI}{$-$0.075 to $-$0.021}
+\newcommand{\PairHthreeDiff}{$-$0.077}
+\newcommand{\PairHthreeCI}{$-$0.162 to 0.010}
+\newcommand{\ClustersLinked}{92}
+\newcommand{\HoneClusterLinkedCI}{0.316 to 0.461}
+\newcommand{\PairHoneClusterLinkedCI}{0.160 to 0.360}
+\newcommand{\HtwoClusterLinkedCI}{$-$0.024 to 0.012}
+\newcommand{\PairHtwoClusterLinkedCI}{$-$0.096 to 0.006}
+\newcommand{\HthreeClusterLinkedCI}{$-$0.008 to 0.146}
+\newcommand{\PairHthreeClusterLinkedCI}{$-$0.205 to 0.067}
+\newcommand{\ClustersOverlap}{80}
+\newcommand{\HoneClusterOverlapCI}{0.253 to 0.500}
+\newcommand{\PairHoneClusterOverlapCI}{0.125 to 0.368}
+\newcommand{\HtwoClusterOverlapCI}{$-$0.030 to 0.016}
+\newcommand{\PairHtwoClusterOverlapCI}{$-$0.108 to 0.008}
+\newcommand{\HthreeClusterOverlapCI}{$-$0.019 to 0.160}
+\newcommand{\PairHthreeClusterOverlapCI}{$-$0.214 to 0.113}
+\newcommand{\DistinctSets}{104}
+\newcommand{\SingleDrugDiseases}{58}
+\newcommand{\HalfPairsDiseases}{25}
+\newcommand{\NeoTrainDiseases}{81}
+\newcommand{\NeoTrainPairs}{615}
+\newcommand{\OtherLabelShare}{99}
+\newcommand{\ContraSharePct}{73}
+\newcommand{\TrainLabels}{32{,}600}
+\newcommand{\TrainIndications}{7{,}073}
+\newcommand{\TrainContra}{23{,}637}
+\newcommand{\TrainOff}{1{,}890}
+\newcommand{\TrastuzumabRankA}{76}
+\newcommand{\TrastuzumabRankB}{2{,}193}
+\newcommand{\LabelFreeLow}{0.005}
+\newcommand{\LabelFreeHigh}{0.012}
+\newcommand{\LabelFreeAboveBlind}{20}
+\newcommand{\TunedRuleMean}{0.524}
+\newcommand{\TunedRulePair}{0.602}
+\newcommand{\TunedRuleValidation}{0.375}
+\newcommand{\RuleValidation}{0.260}
+\newcommand{\TunedDiff}{$-$0.106}
+\newcommand{\TunedCI}{$-$0.152 to $-$0.062}
+\newcommand{\TunedPairDiff}{$-$0.291}
+\newcommand{\TunedPairCI}{$-$0.379 to $-$0.195}
+\newcommand{\TieShift}{0.0007}
+\newcommand{\TieShiftRule}{0.006}
+\newcommand{\RuleOptimistic}{0.48}
+\newcommand{\NearZeroDiseases}{33}
+\newcommand{\NearZeroPairsPct}{13}
+\newcommand{\NearZeroAzero}{0.019}
+\newcommand{\NearZeroBlind}{0.013}
+\newcommand{\NearZeroPop}{0.003}
+\newcommand{\NearZeroRule}{0.006}
+\newcommand{\NearHighDiseases}{98}
+\newcommand{\NearHighPairsPct}{57}
+\newcommand{\NearHighAzero}{0.65}
+\newcommand{\NearHighBlind}{0.04}
+\newcommand{\NearHighPop}{0.05}
+\newcommand{\NearHighRule}{0.54}
+\newcommand{\SteroidDiseases}{21}
+\newcommand{\SteroidPairs}{156}
+\newcommand{\OutsideBlind}{0.0185}
+\newcommand{\OutsidePop}{0.0083}
+\newcommand{\OutsideHoneDiff}{$+$0.422}
+\newcommand{\OutsideHoneCI}{0.354 to 0.491}
+\newcommand{\HemeDiseases}{33}
+\newcommand{\HemeRuleDiff}{$-$0.030}
+\newcommand{\HemeRuleCI}{$-$0.135 to 0.080}
+\newcommand{\SolidRuleDiff}{$+$0.099}
+\newcommand{\SolidRuleCI}{0.044 to 0.156}
+\newcommand{\LossAzeroFirst}{0.257}
+\newcommand{\LossAzeroLast}{0.201}
+\newcommand{\LossBlindFirst}{0.605}
+\newcommand{\LossBlindThird}{0.570}
+\newcommand{\LossBlindFifth}{0.558}
+\newcommand{\BlindPopSpearmanA}{0.56}
+\newcommand{\IsoConstA}{$-$0.53}
+\newcommand{\IsoOthersA}{$-$4.4}
+\newcommand{\IsoBlindConstA}{$-$0.37}
+\newcommand{\IsoBlindOthersA}{$-$1.1}
+\newcommand{\BlindPopSpearmanB}{0.55}
+\newcommand{\IsoConstB}{$-$0.62}
+\newcommand{\IsoOthersB}{$-$4.7}
+\newcommand{\IsoBlindConstB}{0.05}
+\newcommand{\IsoBlindOthersB}{$-$1.3}
+\newcommand{\IsoHandDiff}{$4.2\times10^{-7}$}
+\newcommand{\IsoAboveNinety}{100}
+\newcommand{\IsoBlindDrugs}{130}
+\newcommand{\IsoBlindAboveNinety}{4}
+\newcommand{\IsoPositiveDrugs}{2}
