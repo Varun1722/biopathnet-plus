@@ -1,0 +1,35 @@
+| arm | area | train1 | train1 lite | train2 | valid | test | test dis. | iters/epoch |
+|---|---|---|---|---|---|---|---|---|
+| T0_primekg | temporal | 5,805,694 | 3,133,066 | 42,631 | 71 | 91 | 67 | 2,664 |
+| T1_ot_t0 | temporal | 5,921,148 | 3,248,520 | 44,246 | 71 | 91 | 67 | 2,765 |
+| T2_ot_t0_dir | temporal | 5,924,165 | 3,251,537 | 44,246 | 71 | 91 | 67 | 2,765 |
+| A0_primekg | adrenal_gland | 5,728,710 | 3,091,308 | 33,260 | 4,704 | 339 | 6 | 2,079 |
+| A0_primekg | anemia | 5,681,276 | 3,037,424 | 31,973 | 4,526 | 862 | 19 | 1,998 |
+| A0_primekg | cardiovascular | 5,683,499 | 3,022,035 | 30,837 | 4,360 | 4,858 | 111 | 1,927 |
+| A0_primekg | cell_proliferation | 5,673,241 | 3,009,675 | 33,100 | 4,671 | 2,378 | 201 | 2,069 |
+| A0_primekg | mental_health | 5,680,818 | 3,019,254 | 33,236 | 4,706 | 2,042 | 60 | 2,077 |
+| A0q_primekg_published_split | adrenal_gland | 5,731,623 | 3,097,581 | 33,060 | 4,723 | 339 | 6 | 2,066 |
+| A0q_primekg_published_split | anemia | 5,675,165 | 3,023,093 | 33,494 | 4,785 | 613 | 17 | 2,093 |
+| A0q_primekg_published_split | cardiovascular | 5,684,429 | 3,025,031 | 31,503 | 4,500 | 3,641 | 104 | 1,969 |
+| A0q_primekg_published_split | cell_proliferation | 5,675,060 | 3,012,600 | 33,237 | 4,748 | 2,175 | 183 | 2,077 |
+| A0q_primekg_published_split | mental_health | 5,671,721 | 3,010,195 | 33,791 | 4,827 | 1,356 | 60 | 2,112 |
+| A1_plus | adrenal_gland | 5,620,741 | 2,781,363 | 24,444 | 3,460 | 216 | 5 | 1,528 |
+| A1_plus | anemia | 5,591,483 | 2,748,425 | 24,290 | 3,434 | 586 | 13 | 1,518 |
+| A1_plus | cardiovascular | 5,595,716 | 2,749,780 | 22,280 | 3,153 | 3,069 | 86 | 1,392 |
+| A1_plus | cell_proliferation | 5,590,934 | 2,744,834 | 23,328 | 3,303 | 1,915 | 151 | 1,458 |
+| A1_plus | mental_health | 5,588,668 | 2,742,640 | 23,829 | 3,379 | 1,318 | 48 | 1,489 |
+| A1c_plus_noleak | adrenal_gland | 5,603,525 | 2,764,147 | 24,444 | 3,460 | 216 | 5 | 1,528 |
+| A1c_plus_noleak | anemia | 5,574,723 | 2,731,665 | 24,290 | 3,434 | 586 | 13 | 1,518 |
+| A1c_plus_noleak | cardiovascular | 5,578,603 | 2,732,667 | 22,280 | 3,153 | 3,069 | 86 | 1,392 |
+| A1c_plus_noleak | cell_proliferation | 5,573,909 | 2,727,809 | 23,328 | 3,303 | 1,915 | 151 | 1,458 |
+| A1c_plus_noleak | mental_health | 5,571,651 | 2,725,623 | 23,829 | 3,379 | 1,318 | 48 | 1,489 |
+| A2_plus_noleak_labels | adrenal_gland | 5,603,525 | 2,764,147 | 30,178 | 4,311 | 216 | 5 | 1,886 |
+| A2_plus_noleak_labels | anemia | 5,574,723 | 2,731,665 | 29,941 | 4,277 | 586 | 13 | 1,871 |
+| A2_plus_noleak_labels | cardiovascular | 5,578,603 | 2,732,667 | 27,550 | 3,937 | 3,069 | 86 | 1,722 |
+| A2_plus_noleak_labels | cell_proliferation | 5,573,909 | 2,727,809 | 28,386 | 4,055 | 1,915 | 151 | 1,774 |
+| A2_plus_noleak_labels | mental_health | 5,571,651 | 2,725,623 | 28,985 | 4,141 | 1,318 | 48 | 1,812 |
+| A3_plus_noleak_labels_dir | adrenal_gland | 5,648,606 | 2,809,228 | 30,178 | 4,311 | 216 | 5 | 1,886 |
+| A3_plus_noleak_labels_dir | anemia | 5,618,273 | 2,775,215 | 29,941 | 4,277 | 586 | 13 | 1,871 |
+| A3_plus_noleak_labels_dir | cardiovascular | 5,623,667 | 2,777,731 | 27,550 | 3,937 | 3,069 | 86 | 1,722 |
+| A3_plus_noleak_labels_dir | cell_proliferation | 5,618,051 | 2,771,951 | 28,386 | 4,055 | 1,915 | 151 | 1,774 |
+| A3_plus_noleak_labels_dir | mental_health | 5,616,133 | 2,770,105 | 28,985 | 4,141 | 1,318 | 48 | 1,812 |

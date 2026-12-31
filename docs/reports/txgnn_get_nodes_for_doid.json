@@ -1,0 +1,21 @@
+{
+ "pandas": "2.2.3",
+ "grouped_diseases.node_id dtype": "int64",
+ "areas": {
+  "cell_proliferation": {
+   "MONDO": 2383
+  },
+  "mental_health": {
+   "MONDO": 228
+  },
+  "cardiovascular": {
+   "MONDO": 252
+  },
+  "anemia": {
+   "MONDO": 33
+  },
+  "adrenal_gland": {
+   "MONDO": 16
+  }
+ }
+}

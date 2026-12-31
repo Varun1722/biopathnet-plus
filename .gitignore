@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.DS_Store
+# model weights live on Hugging Face; checksums are in results/l40s/CHECKSUMS-pt.txt
+*.pt
+# PrimeKG-derived data files are not redistributed (see README)
+data/
+gpu_kit/data/
+gpu_kit/vendor/
+*.tar.gz

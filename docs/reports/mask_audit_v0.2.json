@@ -1,0 +1,107 @@
+{
+  "A0_primekg/cell_proliferation": {
+    "nodes": 56563,
+    "edges": 3688523,
+    "eligible_background": 3647185,
+    "nodes_without_label_traversal": 54597,
+    "eligible_background_without_label_traversal": 3091139
+  },
+  "A0_primekg/mental_health": {
+    "nodes": 49313,
+    "edges": 3584595,
+    "eligible_background": 3543388,
+    "nodes_without_label_traversal": 47141,
+    "eligible_background_without_label_traversal": 2984335
+  },
+  "A0_primekg/cardiovascular": {
+    "nodes": 43161,
+    "edges": 3368430,
+    "eligible_background": 3326266,
+    "nodes_without_label_traversal": 40096,
+    "eligible_background_without_label_traversal": 2539895
+  },
+  "A0_primekg/anemia": {
+    "nodes": 28362,
+    "edges": 2620101,
+    "eligible_background": 2579271,
+    "nodes_without_label_traversal": 24403,
+    "eligible_background_without_label_traversal": 1505945
+  },
+  "A0_primekg/adrenal_gland": {
+    "nodes": 15471,
+    "edges": 1757732,
+    "eligible_background": 1720254,
+    "nodes_without_label_traversal": 11743,
+    "eligible_background_without_label_traversal": 538291
+  },
+  "A0q_primekg_published_split/cell_proliferation": {
+    "nodes": 55619,
+    "edges": 3675100,
+    "eligible_background": 3634023,
+    "nodes_without_label_traversal": 53612,
+    "eligible_background_without_label_traversal": 3073521
+  },
+  "A0q_primekg_published_split/mental_health": {
+    "nodes": 44470,
+    "edges": 3450943,
+    "eligible_background": 3410230,
+    "nodes_without_label_traversal": 42040,
+    "eligible_background_without_label_traversal": 2737334
+  },
+  "A0q_primekg_published_split/cardiovascular": {
+    "nodes": 41498,
+    "edges": 3316014,
+    "eligible_background": 3273882,
+    "nodes_without_label_traversal": 38306,
+    "eligible_background_without_label_traversal": 2467464
+  },
+  "A0q_primekg_published_split/anemia": {
+    "nodes": 22520,
+    "edges": 2254966,
+    "eligible_background": 2214620,
+    "nodes_without_label_traversal": 18512,
+    "eligible_background_without_label_traversal": 1103572
+  },
+  "A0q_primekg_published_split/adrenal_gland": {
+    "nodes": 14671,
+    "edges": 1681787,
+    "eligible_background": 1644365,
+    "nodes_without_label_traversal": 10887,
+    "eligible_background_without_label_traversal": 453614
+  },
+  "A1_plus/cell_proliferation": {
+    "nodes": 64869,
+    "edges": 3609224,
+    "eligible_background": 3579639,
+    "nodes_without_label_traversal": 63227,
+    "eligible_background_without_label_traversal": 3146348
+  },
+  "A1_plus/mental_health": {
+    "nodes": 55368,
+    "edges": 3578880,
+    "eligible_background": 3549950,
+    "nodes_without_label_traversal": 53374,
+    "eligible_background_without_label_traversal": 3039599
+  },
+  "A1_plus/cardiovascular": {
+    "nodes": 56976,
+    "edges": 3583907,
+    "eligible_background": 3554055,
+    "nodes_without_label_traversal": 54888,
+    "eligible_background_without_label_traversal": 3030941
+  },
+  "A1_plus/anemia": {
+    "nodes": 36105,
+    "edges": 3085798,
+    "eligible_background": 3056889,
+    "nodes_without_label_traversal": 32960,
+    "eligible_background_without_label_traversal": 2133924
+  },
+  "A1_plus/adrenal_gland": {
+    "nodes": 23757,
+    "edges": 2520459,
+    "eligible_background": 2493763,
+    "nodes_without_label_traversal": 20156,
+    "eligible_background_without_label_traversal": 1297539
+  }
+}

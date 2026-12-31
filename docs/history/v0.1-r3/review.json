@@ -1,0 +1,1197 @@
+{
+ "manifest_files": 410,
+ "manifest_mismatches": [],
+ "dirs": [
+  {
+   "dir": "temporal/T0_primekg",
+   "arm": "T0_primekg",
+   "area": "temporal",
+   "violations": {},
+   "checks": 41,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 0,
+    "hidden_non_label_edges_per_stats": 0,
+    "train_valid_pairs_with_several_relations": {
+     "indication+off-label use": 124,
+     "contraindication+off-label use": 36,
+     "contraindication+indication+off-label use": 1,
+     "contraindication+indication": 86
+    },
+    "test_pairs_with_several_relations": {},
+    "test_first_seen": {
+     "21.09": 1,
+     "25.12": 39,
+     "26.03": 31,
+     "26.06": 21
+    },
+    "test_diseases_with_supervision": 51,
+    "test_diseases": 67,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 2,
+    "test_pairs_on_isolated_drug": 5,
+    "test_disease_degree_median": 33.0,
+    "supervision_nodes_without_background_edge": 139
+   }
+  },
+  {
+   "dir": "temporal/T1_ot_t0",
+   "arm": "T1_ot_t0",
+   "area": "temporal",
+   "violations": {},
+   "checks": 40,
+   "info": {
+    "train1_triples_not_in_raw_graph": {
+     "disease_protein": 115454
+    },
+    "raw_edges_absent_from_train1": 0,
+    "hidden_non_label_edges_per_stats": 0,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {},
+    "test_first_seen": {
+     "21.09": 1,
+     "25.12": 39,
+     "26.03": 31,
+     "26.06": 21
+    },
+    "test_diseases_with_supervision": 51,
+    "test_diseases": 67,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 2,
+    "test_pairs_on_isolated_drug": 5,
+    "test_disease_degree_median": 57.0,
+    "supervision_nodes_without_background_edge": 139
+   }
+  },
+  {
+   "dir": "temporal/T2_ot_t0_dir",
+   "arm": "T2_ot_t0_dir",
+   "area": "temporal",
+   "violations": {},
+   "checks": 43,
+   "info": {
+    "train1_triples_not_in_raw_graph": {
+     "disease_protein": 115454,
+     "drug_gene_decrease": 1675,
+     "drug_gene_increase": 1273,
+     "drug_gene_modulate": 69
+    },
+    "raw_edges_absent_from_train1": 0,
+    "hidden_non_label_edges_per_stats": 0,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {},
+    "test_first_seen": {
+     "21.09": 1,
+     "25.12": 39,
+     "26.03": 31,
+     "26.06": 21
+    },
+    "test_diseases_with_supervision": 51,
+    "test_diseases": 67,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 2,
+    "test_pairs_on_isolated_drug": 5,
+    "test_disease_degree_median": 57.0,
+    "supervision_nodes_without_background_edge": 139,
+    "direction_edges": {
+     "drug_gene_decrease": 1675,
+     "drug_gene_increase": 1273,
+     "drug_gene_modulate": 69
+    }
+   }
+  },
+  {
+   "dir": "zs_area/A0_primekg/adrenal_gland_42",
+   "arm": "A0_primekg",
+   "area": "adrenal_gland",
+   "violations": {},
+   "checks": 38,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 58903,
+    "hidden_non_label_edges_per_stats": 58903,
+    "train_valid_pairs_with_several_relations": {
+     "indication+off-label use": 104,
+     "contraindication+off-label use": 28,
+     "contraindication+indication": 73
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 19,
+    "test_diseases": 6,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 5,
+    "test_pairs_on_isolated_drug": 12,
+    "test_disease_degree_median": 13.0,
+    "supervision_nodes_without_background_edge": 137
+   }
+  },
+  {
+   "dir": "zs_area/A0_primekg/anemia_42",
+   "arm": "A0_primekg",
+   "area": "anemia",
+   "violations": {},
+   "checks": 38,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 103611,
+    "hidden_non_label_edges_per_stats": 103611,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication+off-label use": 1,
+     "contraindication+indication": 58,
+     "contraindication+off-label use": 28,
+     "indication+off-label use": 105
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 44,
+    "test_diseases": 19,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 8,
+    "test_pairs_on_isolated_drug": 16,
+    "test_disease_degree_median": 22.0,
+    "supervision_nodes_without_background_edge": 139
+   }
+  },
+  {
+   "dir": "zs_area/A0_primekg/cardiovascular_42",
+   "arm": "A0_primekg",
+   "area": "cardiovascular",
+   "violations": {},
+   "checks": 38,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 114017,
+    "hidden_non_label_edges_per_stats": 114017,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication": 76,
+     "indication+off-label use": 103,
+     "contraindication+indication+off-label use": 1,
+     "contraindication+off-label use": 35
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+off-label use": 1,
+     "contraindication+indication": 3
+    },
+    "held_out_nodes": 293,
+    "test_diseases": 111,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 1,
+    "test_drugs_without_background_edge": 26,
+    "test_pairs_on_isolated_drug": 103,
+    "test_disease_degree_median": 17.0,
+    "supervision_nodes_without_background_edge": 134
+   }
+  },
+  {
+   "dir": "zs_area/A0_primekg/cell_proliferation_42",
+   "arm": "A0_primekg",
+   "area": "cell_proliferation",
+   "violations": {},
+   "checks": 38,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 124704,
+    "hidden_non_label_edges_per_stats": 124704,
+    "train_valid_pairs_with_several_relations": {
+     "indication+off-label use": 110,
+     "contraindication+indication": 66,
+     "contraindication+off-label use": 28,
+     "contraindication+indication+off-label use": 1
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+indication": 1,
+     "indication+off-label use": 7
+    },
+    "held_out_nodes": 2475,
+    "test_diseases": 201,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 4,
+    "test_drugs_without_background_edge": 12,
+    "test_pairs_on_isolated_drug": 31,
+    "test_disease_degree_median": 50.0,
+    "supervision_nodes_without_background_edge": 136
+   }
+  },
+  {
+   "dir": "zs_area/A0_primekg/mental_health_42",
+   "arm": "A0_primekg",
+   "area": "mental_health",
+   "violations": {},
+   "checks": 38,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 116238,
+    "hidden_non_label_edges_per_stats": 116238,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+off-label use": 23,
+     "indication+off-label use": 95,
+     "contraindication+indication": 58
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+off-label use": 9,
+     "contraindication+indication": 11,
+     "indication+off-label use": 12
+    },
+    "held_out_nodes": 252,
+    "test_diseases": 60,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 8,
+    "test_pairs_on_isolated_drug": 19,
+    "test_disease_degree_median": 21.5,
+    "supervision_nodes_without_background_edge": 130
+   }
+  },
+  {
+   "dir": "zs_area/A0q_primekg_published_split/adrenal_gland_42",
+   "arm": "A0q_primekg_published_split",
+   "area": "adrenal_gland",
+   "violations": {},
+   "checks": 32,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 54428,
+    "hidden_non_label_edges_per_stats": 54428,
+    "published_split_pairs_in_both_train2_and_valid": 39,
+    "published_split_test_pairs_in_train2_or_valid": 0,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication+off-label use": 1,
+     "indication+off-label use": 98,
+     "contraindication+indication": 74,
+     "contraindication+off-label use": 26
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 16,
+    "published_split_leak": {
+     "supervision_labels_on_test_diseases": 0,
+     "supervised_nodes_sharing_member": 0
+    },
+    "test_stray_pairs_outside_R": 0,
+    "test_diseases": 6,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 5,
+    "test_pairs_on_isolated_drug": 12,
+    "test_disease_degree_median": 14.0,
+    "supervision_nodes_without_background_edge": 133
+   }
+  },
+  {
+   "dir": "zs_area/A0q_primekg_published_split/anemia_42",
+   "arm": "A0q_primekg_published_split",
+   "area": "anemia",
+   "violations": {},
+   "checks": 32,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 117795,
+    "hidden_non_label_edges_per_stats": 117795,
+    "published_split_pairs_in_both_train2_and_valid": 48,
+    "published_split_test_pairs_in_train2_or_valid": 0,
+    "train_valid_pairs_with_several_relations": {
+     "indication+off-label use": 100,
+     "contraindication+indication+off-label use": 1,
+     "contraindication+off-label use": 33,
+     "contraindication+indication": 67
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 33,
+    "published_split_leak": {
+     "supervision_labels_on_test_diseases": 246,
+     "supervised_nodes_sharing_member": 4
+    },
+    "test_stray_pairs_outside_R": 27,
+    "test_diseases": 17,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 6,
+    "test_pairs_on_isolated_drug": 13,
+    "test_disease_degree_median": 25.0,
+    "supervision_nodes_without_background_edge": 133
+   }
+  },
+  {
+   "dir": "zs_area/A0q_primekg_published_split/cardiovascular_42",
+   "arm": "A0q_primekg_published_split",
+   "area": "cardiovascular",
+   "violations": {},
+   "checks": 32,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 111046,
+    "hidden_non_label_edges_per_stats": 111046,
+    "published_split_pairs_in_both_train2_and_valid": 40,
+    "published_split_test_pairs_in_train2_or_valid": 0,
+    "train_valid_pairs_with_several_relations": {
+     "indication+off-label use": 105,
+     "contraindication+indication+off-label use": 1,
+     "contraindication+indication": 79,
+     "contraindication+off-label use": 33
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+off-label use": 1,
+     "contraindication+indication": 2
+    },
+    "held_out_nodes": 252,
+    "published_split_leak": {
+     "supervision_labels_on_test_diseases": 1149,
+     "supervised_nodes_sharing_member": 13
+    },
+    "test_stray_pairs_outside_R": 140,
+    "test_diseases": 104,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 1,
+    "test_drugs_without_background_edge": 26,
+    "test_pairs_on_isolated_drug": 89,
+    "test_disease_degree_median": 17.0,
+    "supervision_nodes_without_background_edge": 134
+   }
+  },
+  {
+   "dir": "zs_area/A0q_primekg_published_split/cell_proliferation_42",
+   "arm": "A0q_primekg_published_split",
+   "area": "cell_proliferation",
+   "violations": {},
+   "checks": 32,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 121993,
+    "hidden_non_label_edges_per_stats": 121993,
+    "published_split_pairs_in_both_train2_and_valid": 48,
+    "published_split_test_pairs_in_train2_or_valid": 0,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication+off-label use": 1,
+     "indication+off-label use": 106,
+     "contraindication+off-label use": 32,
+     "contraindication+indication": 70
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+indication": 1,
+     "indication+off-label use": 6
+    },
+    "held_out_nodes": 2383,
+    "published_split_leak": {
+     "supervision_labels_on_test_diseases": 160,
+     "supervised_nodes_sharing_member": 10
+    },
+    "test_stray_pairs_outside_R": 27,
+    "test_diseases": 183,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 4,
+    "test_drugs_without_background_edge": 11,
+    "test_pairs_on_isolated_drug": 30,
+    "test_disease_degree_median": 46.0,
+    "supervision_nodes_without_background_edge": 136
+   }
+  },
+  {
+   "dir": "zs_area/A0q_primekg_published_split/mental_health_42",
+   "arm": "A0q_primekg_published_split",
+   "area": "mental_health",
+   "violations": {},
+   "checks": 32,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 124233,
+    "hidden_non_label_edges_per_stats": 124233,
+    "published_split_pairs_in_both_train2_and_valid": 60,
+    "published_split_test_pairs_in_train2_or_valid": 8,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+off-label use": 31,
+     "indication+off-label use": 108,
+     "contraindication+indication": 70,
+     "contraindication+indication+off-label use": 1
+    },
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 2
+    },
+    "held_out_nodes": 228,
+    "published_split_leak": {
+     "supervision_labels_on_test_diseases": 686,
+     "supervised_nodes_sharing_member": 10
+    },
+    "test_stray_pairs_outside_R": 81,
+    "test_diseases": 60,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 1,
+    "test_drugs_without_background_edge": 6,
+    "test_pairs_on_isolated_drug": 11,
+    "test_disease_degree_median": 20.5,
+    "supervision_nodes_without_background_edge": 135
+   }
+  },
+  {
+   "dir": "zs_area/A1_plus/adrenal_gland_42",
+   "arm": "A1_plus",
+   "area": "adrenal_gland",
+   "violations": {},
+   "checks": 39,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 131665,
+    "hidden_non_label_edges_per_stats": 75913,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication": 40,
+     "contraindication+off-label use": 12,
+     "indication+off-label use": 84
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 18,
+    "original_truth_pairs": 339,
+    "original_truth_pairs_carried": 216,
+    "test_nodes_containing_non_held_out_members": 0,
+    "test_diseases": 5,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 6,
+    "test_disease_degree_median": 51.0,
+    "supervision_nodes_without_background_edge": 101,
+    "leak_dependent_edges_present": 17216
+   }
+  },
+  {
+   "dir": "zs_area/A1_plus/anemia_42",
+   "arm": "A1_plus",
+   "area": "anemia",
+   "violations": {},
+   "checks": 39,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 160152,
+    "hidden_non_label_edges_per_stats": 104400,
+    "train_valid_pairs_with_several_relations": {
+     "indication+off-label use": 78,
+     "contraindication+indication": 44,
+     "contraindication+off-label use": 13
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 55,
+    "original_truth_pairs": 862,
+    "original_truth_pairs_carried": 586,
+    "test_nodes_containing_non_held_out_members": 1,
+    "test_diseases": 13,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 7,
+    "test_disease_degree_median": 32.0,
+    "supervision_nodes_without_background_edge": 102,
+    "leak_dependent_edges_present": 16760
+   }
+  },
+  {
+   "dir": "zs_area/A1_plus/cardiovascular_42",
+   "arm": "A1_plus",
+   "area": "cardiovascular",
+   "violations": {},
+   "checks": 39,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 158061,
+    "hidden_non_label_edges_per_stats": 102309,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication": 45,
+     "contraindication+off-label use": 13,
+     "indication+off-label use": 76
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+off-label use": 1,
+     "contraindication+indication": 2
+    },
+    "held_out_nodes": 348,
+    "original_truth_pairs": 4858,
+    "original_truth_pairs_carried": 3069,
+    "test_nodes_containing_non_held_out_members": 6,
+    "test_diseases": 86,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 4,
+    "test_drugs_without_background_edge": 15,
+    "test_pairs_on_isolated_drug": 61,
+    "test_disease_degree_median": 30.0,
+    "supervision_nodes_without_background_edge": 102,
+    "leak_dependent_edges_present": 17113
+   }
+  },
+  {
+   "dir": "zs_area/A1_plus/cell_proliferation_42",
+   "arm": "A1_plus",
+   "area": "cell_proliferation",
+   "violations": {},
+   "checks": 39,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 162285,
+    "hidden_non_label_edges_per_stats": 106533,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+off-label use": 12,
+     "indication+off-label use": 77,
+     "contraindication+indication": 44
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+indication": 1,
+     "indication+off-label use": 5
+    },
+    "held_out_nodes": 2513,
+    "original_truth_pairs": 2378,
+    "original_truth_pairs_carried": 1915,
+    "test_nodes_containing_non_held_out_members": 1,
+    "test_diseases": 151,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 9,
+    "test_pairs_on_isolated_drug": 25,
+    "test_disease_degree_median": 65.0,
+    "supervision_nodes_without_background_edge": 110,
+    "leak_dependent_edges_present": 17025
+   }
+  },
+  {
+   "dir": "zs_area/A1_plus/mental_health_42",
+   "arm": "A1_plus",
+   "area": "mental_health",
+   "violations": {},
+   "checks": 39,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 164596,
+    "hidden_non_label_edges_per_stats": 108844,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+off-label use": 13,
+     "contraindication+indication": 41,
+     "indication+off-label use": 86
+    },
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 2
+    },
+    "held_out_nodes": 280,
+    "original_truth_pairs": 2042,
+    "original_truth_pairs_carried": 1318,
+    "test_nodes_containing_non_held_out_members": 3,
+    "test_diseases": 48,
+    "test_diseases_without_background_edge": 2,
+    "test_pairs_on_isolated_disease": 12,
+    "test_drugs_without_background_edge": 5,
+    "test_pairs_on_isolated_drug": 11,
+    "test_disease_degree_median": 26.0,
+    "supervision_nodes_without_background_edge": 104,
+    "leak_dependent_edges_present": 17017
+   }
+  },
+  {
+   "dir": "zs_area/A1c_plus_noleak/adrenal_gland_42",
+   "arm": "A1c_plus_noleak",
+   "area": "adrenal_gland",
+   "violations": {},
+   "checks": 40,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 148881,
+    "hidden_non_label_edges_per_stats": 93129,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication": 40,
+     "contraindication+off-label use": 12,
+     "indication+off-label use": 84
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 18,
+    "original_truth_pairs": 339,
+    "original_truth_pairs_carried": 216,
+    "test_nodes_containing_non_held_out_members": 0,
+    "test_diseases": 5,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 6,
+    "test_disease_degree_median": 51.0,
+    "supervision_nodes_without_background_edge": 101
+   }
+  },
+  {
+   "dir": "zs_area/A1c_plus_noleak/anemia_42",
+   "arm": "A1c_plus_noleak",
+   "area": "anemia",
+   "violations": {},
+   "checks": 40,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 176912,
+    "hidden_non_label_edges_per_stats": 121160,
+    "train_valid_pairs_with_several_relations": {
+     "indication+off-label use": 78,
+     "contraindication+off-label use": 13,
+     "contraindication+indication": 44
+    },
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 55,
+    "original_truth_pairs": 862,
+    "original_truth_pairs_carried": 586,
+    "test_nodes_containing_non_held_out_members": 1,
+    "test_diseases": 13,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 7,
+    "test_disease_degree_median": 31.0,
+    "supervision_nodes_without_background_edge": 102
+   }
+  },
+  {
+   "dir": "zs_area/A1c_plus_noleak/cardiovascular_42",
+   "arm": "A1c_plus_noleak",
+   "area": "cardiovascular",
+   "violations": {},
+   "checks": 40,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 175174,
+    "hidden_non_label_edges_per_stats": 119422,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+off-label use": 13,
+     "indication+off-label use": 76,
+     "contraindication+indication": 45
+    },
+    "test_pairs_with_several_relations": {
+     "contraindication+off-label use": 1,
+     "contraindication+indication": 2
+    },
+    "held_out_nodes": 348,
+    "original_truth_pairs": 4858,
+    "original_truth_pairs_carried": 3069,
+    "test_nodes_containing_non_held_out_members": 6,
+    "test_diseases": 86,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 4,
+    "test_drugs_without_background_edge": 15,
+    "test_pairs_on_isolated_drug": 61,
+    "test_disease_degree_median": 27.0,
+    "supervision_nodes_without_background_edge": 103
+   }
+  },
+  {
+   "dir": "zs_area/A1c_plus_noleak/cell_proliferation_42",
+   "arm": "A1c_plus_noleak",
+   "area": "cell_proliferation",
+   "violations": {},
+   "checks": 40,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 179310,
+    "hidden_non_label_edges_per_stats": 123558,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+off-label use": 12,
+     "indication+off-label use": 77,
+     "contraindication+indication": 44
+    },
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 5,
+     "contraindication+indication": 1
+    },
+    "held_out_nodes": 2513,
+    "original_truth_pairs": 2378,
+    "original_truth_pairs_carried": 1915,
+    "test_nodes_containing_non_held_out_members": 1,
+    "test_diseases": 151,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 9,
+    "test_pairs_on_isolated_drug": 25,
+    "test_disease_degree_median": 51.0,
+    "supervision_nodes_without_background_edge": 111
+   }
+  },
+  {
+   "dir": "zs_area/A1c_plus_noleak/mental_health_42",
+   "arm": "A1c_plus_noleak",
+   "area": "mental_health",
+   "violations": {},
+   "checks": 40,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 181613,
+    "hidden_non_label_edges_per_stats": 125861,
+    "train_valid_pairs_with_several_relations": {
+     "contraindication+indication": 41,
+     "contraindication+off-label use": 13,
+     "indication+off-label use": 86
+    },
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 2
+    },
+    "held_out_nodes": 280,
+    "original_truth_pairs": 2042,
+    "original_truth_pairs_carried": 1318,
+    "test_nodes_containing_non_held_out_members": 3,
+    "test_diseases": 48,
+    "test_diseases_without_background_edge": 2,
+    "test_pairs_on_isolated_disease": 12,
+    "test_drugs_without_background_edge": 5,
+    "test_pairs_on_isolated_drug": 11,
+    "test_disease_degree_median": 22.0,
+    "supervision_nodes_without_background_edge": 105
+   }
+  },
+  {
+   "dir": "zs_area/A2_plus_noleak_labels/adrenal_gland_42",
+   "arm": "A2_plus_noleak_labels",
+   "area": "adrenal_gland",
+   "violations": {},
+   "checks": 42,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 148881,
+    "hidden_non_label_edges_per_stats": 93129,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 18,
+    "original_truth_pairs": 339,
+    "original_truth_pairs_carried": 216,
+    "test_nodes_containing_non_held_out_members": 0,
+    "supervision_by_source": {
+     "medic": 3958,
+     "medic+orig": 345,
+     "medic+orig+plus": 1483,
+     "medic+plus": 491,
+     "orig": 15292,
+     "orig+plus": 10508,
+     "plus": 2412
+    },
+    "test_diseases": 5,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 6,
+    "test_disease_degree_median": 51.0,
+    "supervision_nodes_without_background_edge": 152
+   }
+  },
+  {
+   "dir": "zs_area/A2_plus_noleak_labels/anemia_42",
+   "arm": "A2_plus_noleak_labels",
+   "area": "anemia",
+   "violations": {},
+   "checks": 42,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 176912,
+    "hidden_non_label_edges_per_stats": 121160,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 55,
+    "original_truth_pairs": 862,
+    "original_truth_pairs_carried": 586,
+    "test_nodes_containing_non_held_out_members": 1,
+    "supervision_by_source": {
+     "medic": 3886,
+     "medic+orig": 350,
+     "medic+orig+plus": 1503,
+     "medic+plus": 484,
+     "orig": 15234,
+     "orig+plus": 10359,
+     "plus": 2402
+    },
+    "test_diseases": 13,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 7,
+    "test_disease_degree_median": 31.0,
+    "supervision_nodes_without_background_edge": 148
+   }
+  },
+  {
+   "dir": "zs_area/A2_plus_noleak_labels/cardiovascular_42",
+   "arm": "A2_plus_noleak_labels",
+   "area": "cardiovascular",
+   "violations": {},
+   "checks": 42,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 175174,
+    "hidden_non_label_edges_per_stats": 119422,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {
+     "contraindication+off-label use": 1,
+     "contraindication+indication": 2
+    },
+    "held_out_nodes": 348,
+    "original_truth_pairs": 4858,
+    "original_truth_pairs_carried": 3069,
+    "test_nodes_containing_non_held_out_members": 6,
+    "supervision_by_source": {
+     "medic": 3658,
+     "medic+orig": 312,
+     "medic+orig+plus": 1353,
+     "medic+plus": 443,
+     "orig": 14072,
+     "orig+plus": 9427,
+     "plus": 2222
+    },
+    "test_diseases": 86,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 4,
+    "test_drugs_without_background_edge": 15,
+    "test_pairs_on_isolated_drug": 61,
+    "test_disease_degree_median": 27.0,
+    "supervision_nodes_without_background_edge": 148
+   }
+  },
+  {
+   "dir": "zs_area/A2_plus_noleak_labels/cell_proliferation_42",
+   "arm": "A2_plus_noleak_labels",
+   "area": "cell_proliferation",
+   "violations": {},
+   "checks": 42,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 179310,
+    "hidden_non_label_edges_per_stats": 123558,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 5,
+     "contraindication+indication": 1
+    },
+    "held_out_nodes": 2513,
+    "original_truth_pairs": 2378,
+    "original_truth_pairs_carried": 1915,
+    "test_nodes_containing_non_held_out_members": 1,
+    "supervision_by_source": {
+     "medic": 3372,
+     "medic+orig": 311,
+     "medic+orig+plus": 1389,
+     "medic+plus": 392,
+     "orig": 14329,
+     "orig+plus": 10332,
+     "plus": 2316
+    },
+    "test_diseases": 151,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 9,
+    "test_pairs_on_isolated_drug": 25,
+    "test_disease_degree_median": 51.0,
+    "supervision_nodes_without_background_edge": 156
+   }
+  },
+  {
+   "dir": "zs_area/A2_plus_noleak_labels/mental_health_42",
+   "arm": "A2_plus_noleak_labels",
+   "area": "mental_health",
+   "violations": {},
+   "checks": 42,
+   "info": {
+    "train1_triples_not_in_raw_graph": {},
+    "raw_edges_absent_from_train1": 181613,
+    "hidden_non_label_edges_per_stats": 125861,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 2
+    },
+    "held_out_nodes": 280,
+    "original_truth_pairs": 2042,
+    "original_truth_pairs_carried": 1318,
+    "test_nodes_containing_non_held_out_members": 3,
+    "supervision_by_source": {
+     "medic": 3887,
+     "medic+orig": 347,
+     "medic+orig+plus": 1457,
+     "medic+plus": 460,
+     "orig": 14780,
+     "orig+plus": 10350,
+     "plus": 1845
+    },
+    "test_diseases": 48,
+    "test_diseases_without_background_edge": 2,
+    "test_pairs_on_isolated_disease": 12,
+    "test_drugs_without_background_edge": 5,
+    "test_pairs_on_isolated_drug": 11,
+    "test_disease_degree_median": 22.0,
+    "supervision_nodes_without_background_edge": 148
+   }
+  },
+  {
+   "dir": "zs_area/A3_plus_noleak_labels_dir/adrenal_gland_42",
+   "arm": "A3_plus_noleak_labels_dir",
+   "area": "adrenal_gland",
+   "violations": {},
+   "checks": 45,
+   "info": {
+    "train1_triples_not_in_raw_graph": {
+     "drug_gene_decrease": 2592,
+     "drug_gene_increase": 1397,
+     "drug_gene_modulate": 113,
+     "gene_disease_gof_risk": 14578,
+     "gene_disease_lof_protective": 70,
+     "gene_disease_lof_risk": 26331
+    },
+    "raw_edges_absent_from_train1": 148881,
+    "hidden_non_label_edges_per_stats": 93129,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 18,
+    "original_truth_pairs": 339,
+    "original_truth_pairs_carried": 216,
+    "test_nodes_containing_non_held_out_members": 0,
+    "supervision_by_source": {
+     "medic": 3958,
+     "medic+orig": 345,
+     "medic+orig+plus": 1483,
+     "medic+plus": 491,
+     "orig": 15292,
+     "orig+plus": 10508,
+     "plus": 2412
+    },
+    "test_diseases": 5,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 6,
+    "test_disease_degree_median": 52.0,
+    "supervision_nodes_without_background_edge": 152,
+    "direction_edges": {
+     "drug_gene_decrease": 2592,
+     "drug_gene_increase": 1397,
+     "drug_gene_modulate": 113,
+     "gene_disease_gof_risk": 14578,
+     "gene_disease_lof_protective": 70,
+     "gene_disease_lof_risk": 26331
+    }
+   }
+  },
+  {
+   "dir": "zs_area/A3_plus_noleak_labels_dir/anemia_42",
+   "arm": "A3_plus_noleak_labels_dir",
+   "area": "anemia",
+   "violations": {},
+   "checks": 45,
+   "info": {
+    "train1_triples_not_in_raw_graph": {
+     "drug_gene_decrease": 2584,
+     "drug_gene_increase": 1403,
+     "drug_gene_modulate": 114,
+     "gene_disease_gof_risk": 13954,
+     "gene_disease_lof_protective": 69,
+     "gene_disease_lof_risk": 25426
+    },
+    "raw_edges_absent_from_train1": 176912,
+    "hidden_non_label_edges_per_stats": 121160,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {},
+    "held_out_nodes": 55,
+    "original_truth_pairs": 862,
+    "original_truth_pairs_carried": 586,
+    "test_nodes_containing_non_held_out_members": 1,
+    "supervision_by_source": {
+     "medic": 3886,
+     "medic+orig": 350,
+     "medic+orig+plus": 1503,
+     "medic+plus": 484,
+     "orig": 15234,
+     "orig+plus": 10359,
+     "plus": 2402
+    },
+    "test_diseases": 13,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 4,
+    "test_pairs_on_isolated_drug": 7,
+    "test_disease_degree_median": 32.0,
+    "supervision_nodes_without_background_edge": 148,
+    "direction_edges": {
+     "drug_gene_decrease": 2584,
+     "drug_gene_increase": 1403,
+     "drug_gene_modulate": 114,
+     "gene_disease_gof_risk": 13954,
+     "gene_disease_lof_protective": 69,
+     "gene_disease_lof_risk": 25426
+    }
+   }
+  },
+  {
+   "dir": "zs_area/A3_plus_noleak_labels_dir/cardiovascular_42",
+   "arm": "A3_plus_noleak_labels_dir",
+   "area": "cardiovascular",
+   "violations": {},
+   "checks": 45,
+   "info": {
+    "train1_triples_not_in_raw_graph": {
+     "drug_gene_decrease": 2590,
+     "drug_gene_increase": 1405,
+     "drug_gene_modulate": 116,
+     "gene_disease_gof_risk": 14530,
+     "gene_disease_lof_protective": 70,
+     "gene_disease_lof_risk": 26353
+    },
+    "raw_edges_absent_from_train1": 175174,
+    "hidden_non_label_edges_per_stats": 119422,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {
+     "contraindication+indication": 2,
+     "contraindication+off-label use": 1
+    },
+    "held_out_nodes": 348,
+    "original_truth_pairs": 4858,
+    "original_truth_pairs_carried": 3069,
+    "test_nodes_containing_non_held_out_members": 6,
+    "supervision_by_source": {
+     "medic": 3658,
+     "medic+orig": 312,
+     "medic+orig+plus": 1353,
+     "medic+plus": 443,
+     "orig": 14072,
+     "orig+plus": 9427,
+     "plus": 2222
+    },
+    "test_diseases": 86,
+    "test_diseases_without_background_edge": 1,
+    "test_pairs_on_isolated_disease": 4,
+    "test_drugs_without_background_edge": 15,
+    "test_pairs_on_isolated_drug": 61,
+    "test_disease_degree_median": 28.5,
+    "supervision_nodes_without_background_edge": 148,
+    "direction_edges": {
+     "drug_gene_decrease": 2590,
+     "drug_gene_increase": 1405,
+     "drug_gene_modulate": 116,
+     "gene_disease_gof_risk": 14530,
+     "gene_disease_lof_protective": 70,
+     "gene_disease_lof_risk": 26353
+    }
+   }
+  },
+  {
+   "dir": "zs_area/A3_plus_noleak_labels_dir/cell_proliferation_42",
+   "arm": "A3_plus_noleak_labels_dir",
+   "area": "cell_proliferation",
+   "violations": {},
+   "checks": 45,
+   "info": {
+    "train1_triples_not_in_raw_graph": {
+     "drug_gene_decrease": 2556,
+     "drug_gene_increase": 1417,
+     "drug_gene_modulate": 116,
+     "gene_disease_gof_risk": 14155,
+     "gene_disease_lof_protective": 72,
+     "gene_disease_lof_risk": 25826
+    },
+    "raw_edges_absent_from_train1": 179310,
+    "hidden_non_label_edges_per_stats": 123558,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 5,
+     "contraindication+indication": 1
+    },
+    "held_out_nodes": 2513,
+    "original_truth_pairs": 2378,
+    "original_truth_pairs_carried": 1915,
+    "test_nodes_containing_non_held_out_members": 1,
+    "supervision_by_source": {
+     "medic": 3372,
+     "medic+orig": 311,
+     "medic+orig+plus": 1389,
+     "medic+plus": 392,
+     "orig": 14329,
+     "orig+plus": 10332,
+     "plus": 2316
+    },
+    "test_diseases": 151,
+    "test_diseases_without_background_edge": 0,
+    "test_pairs_on_isolated_disease": 0,
+    "test_drugs_without_background_edge": 9,
+    "test_pairs_on_isolated_drug": 25,
+    "test_disease_degree_median": 64.0,
+    "supervision_nodes_without_background_edge": 156,
+    "direction_edges": {
+     "drug_gene_decrease": 2556,
+     "drug_gene_increase": 1417,
+     "drug_gene_modulate": 116,
+     "gene_disease_gof_risk": 14155,
+     "gene_disease_lof_protective": 72,
+     "gene_disease_lof_risk": 25826
+    }
+   }
+  },
+  {
+   "dir": "zs_area/A3_plus_noleak_labels_dir/mental_health_42",
+   "arm": "A3_plus_noleak_labels_dir",
+   "area": "mental_health",
+   "violations": {},
+   "checks": 45,
+   "info": {
+    "train1_triples_not_in_raw_graph": {
+     "drug_gene_decrease": 2550,
+     "drug_gene_increase": 1383,
+     "drug_gene_modulate": 110,
+     "gene_disease_gof_risk": 14351,
+     "gene_disease_lof_protective": 68,
+     "gene_disease_lof_risk": 26020
+    },
+    "raw_edges_absent_from_train1": 181613,
+    "hidden_non_label_edges_per_stats": 125861,
+    "train_valid_pairs_with_several_relations": {},
+    "test_pairs_with_several_relations": {
+     "indication+off-label use": 2
+    },
+    "held_out_nodes": 280,
+    "original_truth_pairs": 2042,
+    "original_truth_pairs_carried": 1318,
+    "test_nodes_containing_non_held_out_members": 3,
+    "supervision_by_source": {
+     "medic": 3887,
+     "medic+orig": 347,
+     "medic+orig+plus": 1457,
+     "medic+plus": 460,
+     "orig": 14780,
+     "orig+plus": 10350,
+     "plus": 1845
+    },
+    "test_diseases": 48,
+    "test_diseases_without_background_edge": 2,
+    "test_pairs_on_isolated_disease": 12,
+    "test_drugs_without_background_edge": 5,
+    "test_pairs_on_isolated_drug": 11,
+    "test_disease_degree_median": 22.0,
+    "supervision_nodes_without_background_edge": 148,
+    "direction_edges": {
+     "drug_gene_decrease": 2550,
+     "drug_gene_increase": 1383,
+     "drug_gene_modulate": 110,
+     "gene_disease_gof_risk": 14351,
+     "gene_disease_lof_protective": 68,
+     "gene_disease_lof_risk": 26020
+    }
+   }
+  }
+ ],
+ "cross_arm": {
+  "violations": {},
+  "checks": 76,
+  "info": {
+   "adrenal_gland_42: A1 pairs absent from A2 (recorded conflict / other)": [
+    132,
+    8
+   ],
+   "anemia_42: A1 pairs absent from A2 (recorded conflict / other)": [
+    129,
+    14
+   ],
+   "cardiovascular_42: A1 pairs absent from A2 (recorded conflict / other)": [
+    120,
+    15
+   ],
+   "cell_proliferation_42: A1 pairs absent from A2 (recorded conflict / other)": [
+    128,
+    9
+   ],
+   "mental_health_42: A1 pairs absent from A2 (recorded conflict / other)": [
+    130,
+    4
+   ],
+   "temporal: T0 supervision pairs absent from T1 (label conflicts)": 142
+  }
+ }
+}
