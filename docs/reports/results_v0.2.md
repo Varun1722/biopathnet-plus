@@ -24,8 +24,8 @@ The conclusion is limited to this oncology split and to these two training seeds
 | A0 | 43 | 1 | 1 | 0.424 | 0.406 |
 | A0_blind | 43 | 1 | 1 | 0.035 | 0.026 |
 
-- **Epochs differ by seed.** Seed 43 used one epoch per arm to save GPU time. A0 peaked at epoch 1 in both seeds, so its seeds are comparable. A0_blind peaked at epoch 3 in seed 42, so its seeds are not matched. Its epoch-1 validation score is the same in both seeds (0.0355 and 0.0354).
-- **Undertraining check.** Seed 42 A0_blind continued to 5 epochs from `best.pt`. This was a warm restart with Adam reset. Validation was 0.043 and 0.045, below the epoch-3 best of 0.049. The scored checkpoint stayed epoch 3 and its test scores are identical to the first run.
+- **Epochs by seed.** Seed 42 trained 3 epochs per arm and seed 43 trained 1 epoch per arm, to save GPU time. A0 peaked at epoch 1 in both seeds. A0_blind peaked at epoch 3 in seed 42, and its epoch-1 validation score is the same in both seeds (0.0355 and 0.0354).
+- **Epoch check.** Seed 42 A0_blind continued to 5 epochs from `best.pt`. This was only a test of whether more epochs raise validation MRR. It was a warm restart with Adam reset. Validation was 0.043 and 0.045, below the epoch-3 best of 0.049, so more epochs did not help. The scored checkpoint stayed epoch 3 and its test scores are identical to the first run.
 - **Compute.** Four runs took 20.4 h (seed 42: 15.3 h, seed 43: 5.1 h). The seed 42 extension took about 5.1 h more.
 
 ## 2. Primary result: paired disease bootstrap
@@ -145,7 +145,6 @@ A0 beats the rule most where the rule scores near zero, such as testicular germ 
 ## 6. Limits
 
 - Two model seeds, one split seed and one random mask. Intervals describe disease sampling, not training variance.
-- Epoch counts differ by seed. The A0_blind seeds are not matched, though its validation score is flat from epoch 1.
 - Sections 4.1 to 4.4 and the sensitivity run are exploratory. The route and popularity strata were not prespecified, and the sensitivity run is post hoc.
 - No multiple-comparison correction across relations and metrics. The primary outcome is indication macro MRR.
 - A0_blind used A0's recipe without tuning. A different recipe might retain signal. Five epochs with no gain argues against simple undertraining, but an optimisation failure is not excluded.

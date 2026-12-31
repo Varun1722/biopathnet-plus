@@ -30,7 +30,7 @@ Popularity scores 0.038 and the gene-overlap rule scores 0.342. A0-blind minus p
 | Paired intervals, controls, failure analysis | `docs/reports/results_v0.2.json` and `results_v0.2.md` | rerun `scripts/analyze_results.py` (see below). It first reproduces the kit's own `comparison.json` files and the baseline scores |
 | Per-disease scores behind every number | `results/l40s/*/test-*.npz`, `valid-*.npz` | NumPy archives with scores, ranks, positives and per-disease metrics |
 | Epoch check | `results/l40s/extend-A0_blind-seed42-*`, paper Table 1 | validation MRR after 5 epochs |
-| Model weights | Hugging Face `Neptunevg/biopathnet-plus`; checksums in `results/l40s/CHECKSUMS-pt.txt` | see below |
+| Model weights | Hugging Face `Neptunevg/biopathnet-plus` (private); checksums in `results/l40s/CHECKSUMS-pt.txt` | see below |
 | The holdout problem in the TxGNN split code | `docs/reports/txgnn_holdout.md`, `scripts/verify_txgnn_holdout.py`, `docs/reports/txgnn_get_nodes_for_doid.json` | run the script against TxGNN's code |
 | Dataset construction and audits | `DATASET_CARD.md`, `docs/reports/review.json`, `scripts/review_release.py`, `tests/` | `uv run pytest -q tests` (needs the rebuilt data) |
 | Study design written before training | `docs/RESEARCH_DESIGN.md`, `docs/NEXT_STEPS.md` | read the files |
@@ -77,7 +77,7 @@ The script stops with an error if it cannot reproduce the kit's `comparison.json
 
 * Hardware and software: NVIDIA L40S (48 GB), PyTorch 2.0.1 with CUDA 11.8.
 * Model code: BioPathNet commit `b051a9003a1363b5655cdb7dfdad60609c0e4fe3` on TorchDrug commit `6066fbd82360abb5f270cba1eca560af01b8cc90`.
-* Seeds: model seeds 42 and 43. The data split seed is 42 for all runs. Seed 42 ran 3 epochs per model and `A0_blind` was continued to 5 epochs as a check. Seed 43 ran 1 epoch per model.
+* Seeds: model seeds 42 and 43. The data split seed is 42 for all runs. Seed 42 ran 3 epochs per model. Seed 43 ran 1 epoch per model, to save GPU time. `A0_blind` on seed 42 was continued to 5 epochs only to test whether more epochs raise validation MRR. They did not, and its test scores are identical to the 3-epoch run.
 
 ## What is not included, and why
 

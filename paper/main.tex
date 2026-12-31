@@ -47,7 +47,7 @@ This is no better than ranking drugs by how often they are used in training (\Po
 The full model beats a simple gene-overlap rule by only \HthreeDiffPooled{} MRR, and it works best when a related disease already has the same drug.
 We also find that six drugs with no links in the graph crowd the top of its rankings and lower its score.
 In this benchmark, the model's accuracy comes mostly from known treatments, not from new discovery.
-We release the code, the run outputs and the model weights.
+We release the code and the run outputs.
 \end{abstract}
 
 \section{Introduction}
@@ -96,7 +96,7 @@ We compare the two models on \TestDiseases{} held-out cancer diseases, and we ad
 (1) A controlled test of label access in BioPathNet on a corrected cancer benchmark, with paired confidence intervals and matching baselines.
 (2) A failure analysis that explains the result.
 (3) A warning that drugs without edges can distort rankings.
-(4) Code, run outputs and model weights for all of it.
+(4) Code and run outputs for all of it, and checksums of the trained weights.
 
 \section{Background and related work}
 
@@ -128,9 +128,8 @@ The training labels are 32,600 drug--disease links (7,073 indications, 23,637 co
 Every ranking has \Candidates{} candidate drugs.
 
 The graph without treatment links has 3,981,318 edges, counted before we add reverse edges.
-\Afull{} adds the 32,600 training links to this graph.
-To fit our GPU budget we use a slimmed graph.
-It drops drug--drug edges, except for drugs that would otherwise have no connection (Appendix~\ref{app:details}).
+To fit our GPU budget, this graph is slimmed: it drops drug--drug edges, except for drugs that would otherwise have no connection (Appendix~\ref{app:details}).
+\Afull{} adds the 32,600 training links to it.
 
 \subsection{Fixing the holdout}\label{sec:holdout}
 TxGNN-style splits find the nodes of a disease area in two steps.
@@ -176,13 +175,15 @@ The \emph{gene-overlap rule} finds the 10 training diseases that share the most 
 We computed both baselines before training.
 
 \subsection{Training and the epoch check}\label{sec:epochs}
-We trained with two seeds, 42 and 43.
-We selected, for each run, the epoch with the best validation MRR.
-For seed 42 we trained both models for 3 epochs, and we then continued \Ablind{} to 5 epochs to see whether more training helps.
-Table~\ref{tab:epochs} shows that it does not change the picture.
+We trained with two seeds, 42 and 43, and selected for each run the epoch with the best validation MRR.
+Seed 42 ran for 3 epochs per model.
+Seed 43 ran for 1 epoch per model, to save GPU time.
+After seed 42, we continued \Ablind{} to 5 epochs.
+This was only a test of whether more epochs raise the validation MRR.
+They did not (Table~\ref{tab:epochs}): epoch 3 stayed the best epoch, so the 5-epoch run selects the same checkpoint and gives the same test scores as the 3-epoch run.
 The validation MRR of \Afull{} was \AzeroValFirst{} after one epoch and never went higher (best over three epochs: \AzeroValBest{}).
 The validation MRR of \Ablind{} rose a little up to epoch 3, from \BlindValFirst{} to \BlindBestVal{}, and then did not improve (\BlindLastVal{} at epoch 5).
-This movement of about 0.01 is small next to the gap of \HoneDiffPooled{} between the two models, so we used one epoch per model for seed 43.
+This movement of about 0.01 is small next to the gap of \HoneDiffPooled{} between the two models, so the number of epochs does not change our conclusions.
 
 \begin{table}[t]
 \centering\small
@@ -368,7 +369,7 @@ This paper is a study of model behaviour. It is not medical advice.
 
 \section*{Availability}
 Code, run outputs, analysis scripts and this paper are at \url{https://github.com/Varun1722/biopathnet-plus}.
-The model weights are stored in a Hugging Face repository (\path{Neptunevg/biopathnet-plus}), and their checksums are in the code repository.
+The four trained checkpoints are in a Hugging Face repository (\path{Neptunevg/biopathnet-plus}) that is currently private, and their checksums are in the code repository.
 We do not redistribute the data files, because some upstream licences are unresolved. The repository contains the code and checksums needed to rebuild them.
 
 \bibliographystyle{plainnat}
