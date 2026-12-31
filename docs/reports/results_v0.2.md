@@ -9,9 +9,11 @@ Both arms were trained on the L40S as frozen in [the design](../RESEARCH_DESIGN.
 | Question | Result | Verdict |
 |---|---|---|
 | **H1.** Does access to clinical edges help? | A0 minus A0_blind on test indication macro MRR is **+0.385** (95% CI 0.320 to 0.449). Seed 42: +0.389. Seed 43: +0.380. Both intervals are far above zero. | **Supported** |
-| **H2.** Does the model keep signal without clinical edges, beyond drug popularity? | A0_blind minus popularity is **−0.005** (95% CI −0.017 to +0.006). Seed 42: +0.002. Seed 43: −0.013. Both intervals include zero. | **Not supported.** A0_blind is indistinguishable from popularity. |
-| **Practical.** Is the neural model worth it against the ten-disease gene-overlap rule? | A0 minus the rule is **+0.076** (95% CI 0.026 to 0.126). A0_blind minus the rule is −0.309 (95% CI −0.371 to −0.249). | **Only A0 wins.** The advantage depends on clinical-edge access, and it is modest. |
+| **H2.** Does the model keep signal without clinical edges, beyond drug popularity? | A0_blind minus popularity is **−0.005** (95% CI −0.017 to +0.006). Seed 42: +0.002. Seed 43: −0.013. Both intervals include zero. | **Not supported.** A0_blind is not better than popularity per disease, and it is worse per pair (0.068 against 0.118). |
+| **Practical.** Is the neural model worth it against the ten-disease gene-overlap rule? | A0 minus the rule is **+0.076** (95% CI 0.026 to 0.126) per disease and **−0.077** (−0.162 to +0.010) per pair. The per-disease interval includes zero when related diseases are resampled together. A rule variant chosen on validation diseases scores 0.524. A0_blind minus the rule is −0.309 (95% CI −0.371 to −0.249). | **Not shown.** A0 does not clearly beat a simple rule. It is above the untuned rule per disease only, and only with label access. |
 | **Alternative.** Does loss of drug distinguishability explain the gap? | On the 947 positives with unique background neighbourhoods the gap is +0.387 (95% CI 0.321 to 0.453), the same as the full +0.385. | **Not supported** |
+
+**Update, 31 December.** An independent critique changed how the H2 and practical verdicts should be read. The numbers in this file stand. See [critique_v0.2.md](critique_v0.2.md) for what was checked and what the paper now says.
 
 The conclusion is limited to this oncology split and to these two training seeds. It does not establish clinical efficacy, a biological mechanism, or the effect of repairing the split.
 
@@ -109,11 +111,11 @@ The frozen protocol keeps these drugs in every ranking, so **the headline number
 
 - The flooding costs A0 0.044 and 0.071 macro MRR. It also explains most of the gap between the two seeds, which almost vanishes (0.474 and 0.477). In the 1-epoch seed 43 model the edge-less score reaches the top 10 more often (89% of diseases against 84%).
 - With the six removed, A0's no-route MRR rises to 0.250 (0.193 to 0.320). That is still below the rule's 0.337. All route and popularity strata are in `routes.*_without_isolated` in the JSON.
-- Likely cause, inferred and not checked in the layers: an edge-less drug has no propagated state, so its score depends only on the query.
+- Why the six share one score, checked in the layers (`scripts/check_isolated_layers.py`): an edge-less drug receives no messages, so its score depends only on the weights and the query relation, which is the same for every test disease. A hand calculation reproduces the saved score to 4.2e-7 for all four checkpoints. Why the shared level is high is not known. An untested idea is in the critique.
 
 ### 4.4 Disease-level cases
 
-A0's worst diseases are mostly treated by targeted agents. A0 ranks the true drug in the thousands, and in two of the five cases (CLL / SLL and laryngeal carcinoma) its top three are all edge-less drugs. Ranks are A0 seed 42.
+A0's five worst diseases each have one or two positives. A0 ranks the true drug in the thousands, and in two of the five cases (CLL / SLL and laryngeal carcinoma) its top three are all edge-less drugs. Ranks are A0 seed 42.
 
 | Disease | Positives | A0 MRR | True drug (rank) | A0 top 3 |
 |---|---:|---:|---|---|
@@ -123,7 +125,7 @@ A0's worst diseases are mostly treated by targeted agents. A0 ranks the true dru
 | Neurofibromatosis | 1 | 0.0002 | selumetinib (3385) | everolimus, avelumab, sulfadiazine |
 | Laryngeal squamous cell carcinoma | 1 | 0.0004 | cetuximab (1535) | climbazole, clortermine, padeliporfin |
 
-The gene-overlap rule wins where close relatives in training share a standard regimen.
+The gene-overlap rule wins where a training disease has almost the same drug list.
 
 | Disease | Positives | A0 | Rule | What happens |
 |---|---:|---:|---:|---|
@@ -137,14 +139,18 @@ A0 beats the rule most where the rule scores near zero, such as testicular germ 
 ## 5. Conclusions against the hypotheses
 
 1. **H1 holds.** Removing training links from propagation drops oncology indication MRR from about 0.42 to about 0.03. This is consistent across seeds, relations, metrics, the unique-neighbourhood subset and the isolated-drug sensitivity run.
-2. **H2 does not hold.** Without clinical edges the model did not beat drug popularity and ranks drugs almost identically for every disease. In this protocol, nearly all measurable oncology accuracy is lost when training links are removed from propagation.
-3. **The practical case is narrower than the headline.** A0 beats a ten-disease gene-overlap rule by 0.08 (0.13 once edge-less drugs are removed). The rule is better on 23% of diseases and on widely used drugs, and A0 is weak where no route exists or the drug has no training indication.
+2. **H2 does not hold.** Without the labels in the graph the model did not beat drug popularity per disease (it is worse per pair) and ranks drugs almost identically for every disease. In this protocol, nearly all measurable oncology accuracy is lost when training links are removed from propagation.
+3. **The practical case is not made.** A0 is ahead of the ten-disease gene-overlap rule by 0.08 per disease (0.13 once edge-less drugs are removed) but behind it by 0.08 per pair, and the per-disease interval includes zero when related diseases are resampled together. A rule variant chosen on validation diseases scores 0.524 and beats A0 by 0.11 per disease. The rule is better on 23% of diseases and on widely used drugs, and A0 is weak where no route exists or the drug has no training indication.
 4. **Loss of distinguishability is not the explanation.** The gap is unchanged on positives with unique drug neighbourhoods.
 5. **Edge-less drugs are a real failure of A0's scoring.** They distort rankings and the seed comparison. Future runs should report results both ways, or fix how the model scores them.
+6. **Where the model works.** Only where a similar training disease has nearly the same drugs: MRR 0.65 for the 98 diseases whose best drug-set overlap with a training disease is 0.8 or more. For the 33 diseases with no similar training disease (overlap below 0.2) it scores 0.019. These bins use the test labels, so they describe the benchmark and not a method.
 
 ## 6. Limits
 
 - Two model seeds, one split seed and one random mask. Intervals describe disease sampling, not training variance.
+- The test diseases are not independent (104 distinct sets of test drugs among 179 diseases). The intervals in this file treat them as independent. Intervals that resample groups of related diseases are in the paper and the critique, and they are wider.
+- A reduced recipe: batch size 8 and 1 to 3 epochs against the published 16 and 8, and a slimmed graph. No published number was reproduced.
+- 73% of the training labels are contraindications, and no arm uses one kind of label only.
 - Sections 4.1 to 4.4 and the sensitivity run are exploratory. The route and popularity strata were not prespecified, and the sensitivity run is post hoc.
 - No multiple-comparison correction across relations and metrics. The primary outcome is indication macro MRR.
 - A0_blind used A0's recipe without tuning. A different recipe might retain signal. Five epochs with no gain argues against simple undertraining, but an optimisation failure is not excluded.

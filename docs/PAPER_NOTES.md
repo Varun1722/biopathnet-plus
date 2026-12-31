@@ -6,6 +6,8 @@ Use [the v0.2 runbook](NEXT_STEPS.md) for training, split counts, candidate filt
 
 Training finished on 30 December 2026 for seeds 42 and 43. The results and failure analysis are in [reports/results_v0.2.md](reports/results_v0.2.md).
 
+Status, 31 December 2026: the paper was revised after an independent critique. The critique, with what we verified and what we did not, is in [reports/critique_v0.2.md](reports/critique_v0.2.md). Where this file or `results_v0.2.md` disagree with the paper, the paper and the critique are newer.
+
 The primary contrast is label access during propagation in a transductive disease holdout. A0q changes several aspects of the split and supports protocol sensitivity only. The proposed sign tie shares parameters. A bias-free linear map commutes with global negation, but PNA statistics, learned offsets, activation and residual paths do not enforce sign parity. The new A3 validation set covers only four indicated pairs on four diseases. Defer fitting a polarity score until independent training-disease predictions are available. Use annotation counts and matched sign shuffles before considering a learned sign intervention.
 
 ## Historical notes
@@ -194,4 +196,5 @@ Runs 1-3 take about 15-18 of the 40 hours. No repeat runs fit next to step 4.
 - 2026-12-29, revision 3: MeDIC audit of 500 pairs; PrimeKG-Plus grouping defect found (F3); owner chose to remove the 486 nodes; Plus versions rebuilt; 1,380 checks pass, 13 tests pass, 73 files reproduce byte for byte. This file and `docs/references.bib` started.
 
 - 2026-12-29, v0.2. Rebuilt the 30 area splits, corrected overflow and parallel-edge masking, reserved validation diseases, froze the supported graph and ranking contract, and added a bounded paired GPU check. See [the revised plan](NEXT_STEPS.md).
-- 2026-12-31, v0.2 results. A0 and A0_blind trained for seeds 42 and 43 (seed 43 with one epoch per arm). Paired intervals, control comparisons and failure analysis in [reports/results_v0.2.md](reports/results_v0.2.md). H1 supported (+0.385 macro MRR), H2 not supported (A0_blind indistinguishable from popularity), and six edge-less drugs distort A0's rankings.
+- 2026-12-31, v0.2 results. A0 and A0_blind trained for seeds 42 and 43 (seed 43 with one epoch per arm). Paired intervals, control comparisons and failure analysis in [reports/results_v0.2.md](reports/results_v0.2.md). H1 supported (+0.385 macro MRR), H2 not supported (A0_blind not better than popularity), and six edge-less drugs distort A0's rankings.
+- 2026-12-31, v0.2 critique. Five independent AI reviewers (statistics, graph-ML and reproducibility, clinical, layer check, references) and our own code audit. H1 survives every check. The "beats a simple rule" claim, the "indistinguishable from popularity" claim, "known treatments" (73% of the labels are contraindications) and "none of our conclusions change" were too strong and were reworded. New checks: `scripts/critique_checks.py`, `scripts/check_isolated_layers.py`. Paper rewritten; new limitations added. No GPU run. See [reports/critique_v0.2.md](reports/critique_v0.2.md).

@@ -1,5 +1,7 @@
 # v0.2 training plan for the oncology holdout
 
+**Critique and revision, 31 December 2026.** The paper was revised after an independent critique, and the experiments it asks for that need a GPU are listed in [reports/critique_v0.2.md](reports/critique_v0.2.md), section 7. The plan below is unchanged.
+
 **Training finished.** Both arms passed the real-graph L40S preflight on 29 December 2026. Seeds 42 and 43 then ran on the L40S, and seed 43 used one epoch per arm. See the [results](reports/results_v0.2.md). The sections below are the plan as it was frozen. The EC2 host's vLLM service is stopped and disabled at boot at the owner's request. The host driver, system CUDA and SLM packages remain in place. A separate project environment supplies the CUDA 11.8 build tools and Python 3.10.
 
 ## Run the first pair
