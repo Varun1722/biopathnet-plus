@@ -1,0 +1,2299 @@
+{
+  "blind_prior": {
+    "A0/seed42": {
+      "disease_agnostic_macro_mrr": 0.026673630995468253,
+      "mean_spearman_with_disease_agnostic_ranking": 0.9222589135169983,
+      "mean_spearman_with_popularity": 0.5414280391247556,
+      "own_macro_mrr": 0.4294869075954216,
+      "spearman_of_agnostic_ranking_with_popularity": 0.5995656361051431
+    },
+    "A0/seed43": {
+      "disease_agnostic_macro_mrr": 0.027697649501506057,
+      "mean_spearman_with_disease_agnostic_ranking": 0.9221603870391846,
+      "mean_spearman_with_popularity": 0.3943424230979558,
+      "own_macro_mrr": 0.4064021442612649,
+      "spearman_of_agnostic_ranking_with_popularity": 0.43152453865466045
+    },
+    "A0_blind/seed42": {
+      "disease_agnostic_macro_mrr": 0.0361372026416342,
+      "mean_spearman_with_disease_agnostic_ranking": 0.9694926738739014,
+      "mean_spearman_with_popularity": 0.5472847918044557,
+      "own_macro_mrr": 0.04027047777042661,
+      "spearman_of_agnostic_ranking_with_popularity": 0.5573409469725833
+    },
+    "A0_blind/seed43": {
+      "disease_agnostic_macro_mrr": 0.028954468873184196,
+      "mean_spearman_with_disease_agnostic_ranking": 0.9800273776054382,
+      "mean_spearman_with_popularity": 0.5459330555845057,
+      "own_macro_mrr": 0.02590708052971399,
+      "spearman_of_agnostic_ranking_with_popularity": 0.5520376132700131
+    },
+    "popularity_macro_mrr": 0.03848644843095136
+  },
+  "controls": {
+    "pooled": {
+      "mrr: A0 minus popularity": {
+        "ci95": [
+          0.3133105992282056,
+          0.44580395722431676
+        ],
+        "difference": 0.3794580774973919,
+        "diseases": 179
+      },
+      "mrr: A0 minus similar_disease_top10": {
+        "ci95": [
+          0.02626921683567777,
+          0.12592783250106263
+        ],
+        "difference": 0.07561289222502134,
+        "diseases": 179
+      },
+      "mrr: A0_blind minus popularity": {
+        "ci95": [
+          -0.01662436599961184,
+          0.006038133154283561
+        ],
+        "difference": -0.005397669280881061,
+        "diseases": 179
+      },
+      "mrr: A0_blind minus similar_disease_top10": {
+        "ci95": [
+          -0.3708861512068792,
+          -0.24867120995560169
+        ],
+        "difference": -0.3092428545532516,
+        "diseases": 179
+      },
+      "recall@20: A0 minus popularity": {
+        "ci95": [
+          0.4228206632162368,
+          0.5608771989100007
+        ],
+        "difference": 0.4922453671958143,
+        "diseases": 179
+      },
+      "recall@20: A0 minus similar_disease_top10": {
+        "ci95": [
+          0.027111816326043977,
+          0.13082404957355662
+        ],
+        "difference": 0.07817944139804492,
+        "diseases": 179
+      },
+      "recall@20: A0_blind minus popularity": {
+        "ci95": [
+          -0.007730509952771572,
+          0.03623406203071785
+        ],
+        "difference": 0.013187523404241668,
+        "diseases": 179
+      },
+      "recall@20: A0_blind minus similar_disease_top10": {
+        "ci95": [
+          -0.47200705322748576,
+          -0.33033186534741016
+        ],
+        "difference": -0.40087840239352773,
+        "diseases": 179
+      }
+    },
+    "seed42": {
+      "mrr: A0 minus popularity": {
+        "ci95": [
+          0.3240630168438806,
+          0.45822584981781567
+        ],
+        "difference": 0.39100045916447024,
+        "diseases": 179
+      },
+      "mrr: A0 minus similar_disease_top10": {
+        "ci95": [
+          0.03833049314598614,
+          0.13656812669121865
+        ],
+        "difference": 0.08715527389209968,
+        "diseases": 179
+      },
+      "mrr: A0_blind minus popularity": {
+        "ci95": [
+          -0.006757790431185843,
+          0.01163821549912639
+        ],
+        "difference": 0.0017840293394752467,
+        "diseases": 179
+      },
+      "mrr: A0_blind minus similar_disease_top10": {
+        "ci95": [
+          -0.3647188707504763,
+          -0.24053051056397445
+        ],
+        "difference": -0.30206115593289534,
+        "diseases": 179
+      },
+      "recall@20: A0 minus popularity": {
+        "ci95": [
+          0.4223462373777354,
+          0.563513607514589
+        ],
+        "difference": 0.4932816912501954,
+        "diseases": 179
+      },
+      "recall@20: A0 minus similar_disease_top10": {
+        "ci95": [
+          0.02635196111313647,
+          0.13289883285897652
+        ],
+        "difference": 0.07921576545242597,
+        "diseases": 179
+      },
+      "recall@20: A0_blind minus popularity": {
+        "ci95": [
+          -0.010204442633485994,
+          0.02942015354162299
+        ],
+        "difference": 0.00848259813935999,
+        "diseases": 179
+      },
+      "recall@20: A0_blind minus similar_disease_top10": {
+        "ci95": [
+          -0.47871027465192684,
+          -0.3331813717959575
+        ],
+        "difference": -0.40558332765840943,
+        "diseases": 179
+      }
+    },
+    "seed43": {
+      "mrr: A0 minus popularity": {
+        "ci95": [
+          0.3001138522866958,
+          0.434977850464037
+        ],
+        "difference": 0.36791569583031364,
+        "diseases": 179
+      },
+      "mrr: A0 minus similar_disease_top10": {
+        "ci95": [
+          0.012554258458838312,
+          0.11731267672267168
+        ],
+        "difference": 0.064070510557943,
+        "diseases": 179
+      },
+      "mrr: A0_blind minus popularity": {
+        "ci95": [
+          -0.02878061248062954,
+          0.0029653439473817894
+        ],
+        "difference": -0.012579367901237369,
+        "diseases": 179
+      },
+      "mrr: A0_blind minus similar_disease_top10": {
+        "ci95": [
+          -0.3779231789059263,
+          -0.25583209046294497
+        ],
+        "difference": -0.31642455317360796,
+        "diseases": 179
+      },
+      "recall@20: A0 minus popularity": {
+        "ci95": [
+          0.42199710146839675,
+          0.5604116713532953
+        ],
+        "difference": 0.49120904314143327,
+        "diseases": 179
+      },
+      "recall@20: A0 minus similar_disease_top10": {
+        "ci95": [
+          0.024478752357101292,
+          0.13190840820778815
+        ],
+        "difference": 0.0771431173436639,
+        "diseases": 179
+      },
+      "recall@20: A0_blind minus popularity": {
+        "ci95": [
+          -0.00853327427335937,
+          0.04645520215600596
+        ],
+        "difference": 0.017892448669123352,
+        "diseases": 179
+      },
+      "recall@20: A0_blind minus similar_disease_top10": {
+        "ci95": [
+          -0.4663561718819904,
+          -0.32619913142046775
+        ],
+        "difference": -0.39617347712864603,
+        "diseases": 179
+      }
+    }
+  },
+  "failure_cases": {
+    "a0_beats_rule_most": [
+      {
+        "A0": 1.0,
+        "A0_blind": 0.003,
+        "a0_seed42_top3": [
+          "Plicamycin",
+          "Dactinomycin",
+          "Etoposide"
+        ],
+        "disease": 28920,
+        "name": "testicular germ cell tumor",
+        "popularity": 0.0017,
+        "positives": 4,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Etoposide"
+          },
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Vinblastine"
+          },
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Dactinomycin"
+          }
+        ]
+      },
+      {
+        "A0": 1.0,
+        "A0_blind": 0.001,
+        "a0_seed42_top3": [
+          "Vismodegib",
+          "Sonidegib",
+          "Bleomycin"
+        ],
+        "disease": 36240,
+        "name": "carcinoma",
+        "popularity": 0.0006,
+        "positives": 2,
+        "similar_disease_top10": 0.0333,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Vismodegib"
+          },
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Sonidegib"
+          }
+        ]
+      },
+      {
+        "A0": 1.0,
+        "A0_blind": 0.0015,
+        "a0_seed42_top3": [
+          "Bleomycin",
+          "Aminobenzoic acid",
+          "Collagenase clostridium histolyticum"
+        ],
+        "disease": 36186,
+        "name": "penile cancer",
+        "popularity": 0.006,
+        "positives": 1,
+        "similar_disease_top10": 0.0435,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Bleomycin"
+          }
+        ]
+      },
+      {
+        "A0": 1.0,
+        "A0_blind": 0.0015,
+        "a0_seed42_top3": [
+          "Bleomycin",
+          "Climbazole",
+          "Clortermine"
+        ],
+        "disease": 36909,
+        "name": "squamous cell carcinoma of penis",
+        "popularity": 0.006,
+        "positives": 1,
+        "similar_disease_top10": 0.0435,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Bleomycin"
+          }
+        ]
+      },
+      {
+        "A0": 1.0,
+        "A0_blind": 0.014,
+        "a0_seed42_top3": [
+          "Anagrelide",
+          "Eltrombopag",
+          "Ruxolitinib"
+        ],
+        "disease": 28536,
+        "name": "thrombocythemia",
+        "popularity": 0.0006,
+        "positives": 1,
+        "similar_disease_top10": 0.0556,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Anagrelide"
+          }
+        ]
+      }
+    ],
+    "a0_below_popularity": 27,
+    "a0_below_transfer": 41,
+    "a0_blind_below_popularity": 85,
+    "a0_worst": [
+      {
+        "A0": 0.0002,
+        "A0_blind": 0.0002,
+        "a0_seed42_top3": [
+          "Avelumab",
+          "Flutamide",
+          "Climbazole"
+        ],
+        "disease": 36514,
+        "name": "neuroendocrine neoplasm",
+        "popularity": 0.0001,
+        "positives": 1,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 6411,
+            "drug": "Lutetium Lu 177 dotatate"
+          }
+        ]
+      },
+      {
+        "A0": 0.0002,
+        "A0_blind": 0.0007,
+        "a0_seed42_top3": [
+          "Climbazole",
+          "Clortermine",
+          "Padeliporfin"
+        ],
+        "disease": 37397,
+        "name": "chronic lymphocytic leukemia/small lymphocytic lymphoma",
+        "popularity": 0.0001,
+        "positives": 2,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 4071,
+            "drug": "Idelalisib"
+          },
+          {
+            "a0_seed42_rank": 5422,
+            "drug": "Duvelisib"
+          }
+        ]
+      },
+      {
+        "A0": 0.0002,
+        "A0_blind": 0.0002,
+        "a0_seed42_top3": [
+          "Avelumab",
+          "Climbazole",
+          "Clortermine"
+        ],
+        "disease": 35630,
+        "name": "neuroendocrine carcinoma",
+        "popularity": 0.0001,
+        "positives": 1,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 6174,
+            "drug": "Lutetium Lu 177 dotatate"
+          }
+        ]
+      },
+      {
+        "A0": 0.0002,
+        "A0_blind": 0.0008,
+        "a0_seed42_top3": [
+          "Olaratumab",
+          "Pazopanib",
+          "Tasonermin"
+        ],
+        "disease": 37427,
+        "name": "epithelioid sarcoma",
+        "popularity": 0.0001,
+        "positives": 1,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 4273,
+            "drug": "Tazemetostat"
+          }
+        ]
+      },
+      {
+        "A0": 0.0002,
+        "A0_blind": 0.0009,
+        "a0_seed42_top3": [
+          "Everolimus",
+          "Avelumab",
+          "Sulfadiazine"
+        ],
+        "disease": 27275,
+        "name": "neurofibromatosis",
+        "popularity": 0.0001,
+        "positives": 1,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 3385,
+            "drug": "Selumetinib"
+          }
+        ]
+      },
+      {
+        "A0": 0.0004,
+        "A0_blind": 0.0006,
+        "a0_seed42_top3": [
+          "Climbazole",
+          "Clortermine",
+          "Padeliporfin"
+        ],
+        "disease": 36834,
+        "name": "laryngeal squamous cell carcinoma",
+        "popularity": 0.0006,
+        "positives": 1,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 1535,
+            "drug": "Cetuximab"
+          }
+        ]
+      },
+      {
+        "A0": 0.0004,
+        "A0_blind": 0.0007,
+        "a0_seed42_top3": [
+          "Climbazole",
+          "Clortermine",
+          "Padeliporfin"
+        ],
+        "disease": 39836,
+        "name": "pharyngeal squamous cell carcinoma",
+        "popularity": 0.0006,
+        "positives": 1,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 1464,
+            "drug": "Cetuximab"
+          }
+        ]
+      },
+      {
+        "A0": 0.0007,
+        "A0_blind": 0.0011,
+        "a0_seed42_top3": [
+          "Valrubicin",
+          "Methotrexate",
+          "Thiotepa"
+        ],
+        "disease": 36863,
+        "name": "transitional cell carcinoma",
+        "popularity": 0.0001,
+        "positives": 3,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 919,
+            "drug": "Vinflunine"
+          },
+          {
+            "a0_seed42_rank": 2820,
+            "drug": "Atezolizumab"
+          },
+          {
+            "a0_seed42_rank": 3362,
+            "drug": "Durvalumab"
+          }
+        ]
+      },
+      {
+        "A0": 0.0013,
+        "A0_blind": 0.0019,
+        "a0_seed42_top3": [
+          "Lefamulin",
+          "Siltuximab",
+          "Climbazole"
+        ],
+        "disease": 30725,
+        "name": "malignant mesothelioma (disease)",
+        "popularity": 0.0001,
+        "positives": 1,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 1034,
+            "drug": "Pemetrexed"
+          }
+        ]
+      },
+      {
+        "A0": 0.0013,
+        "A0_blind": 0.0088,
+        "a0_seed42_top3": [
+          "Climbazole",
+          "Clortermine",
+          "Padeliporfin"
+        ],
+        "disease": 36881,
+        "name": "pancreatic adenocarcinoma",
+        "popularity": 0.002,
+        "positives": 5,
+        "similar_disease_top10": 0.0001,
+        "targets": [
+          {
+            "a0_seed42_rank": 1120,
+            "drug": "Erlotinib"
+          },
+          {
+            "a0_seed42_rank": 479,
+            "drug": "Fluorouracil"
+          },
+          {
+            "a0_seed42_rank": 1253,
+            "drug": "Irinotecan"
+          }
+        ]
+      }
+    ],
+    "diseases": 179,
+    "mrr_bin_edges": [
+      "<0.01",
+      "0.01-0.1",
+      "0.1-0.5",
+      ">=0.5"
+    ],
+    "mrr_bins": {
+      "A0": [
+        41,
+        34,
+        32,
+        72
+      ],
+      "A0_blind": [
+        122,
+        34,
+        23,
+        0
+      ],
+      "popularity": [
+        102,
+        62,
+        14,
+        1
+      ],
+      "similar_disease_top10": [
+        57,
+        32,
+        35,
+        55
+      ]
+    },
+    "rule_beats_a0_most": [
+      {
+        "A0": 0.138,
+        "A0_blind": 0.0063,
+        "a0_seed42_top3": [
+          "Cisplatin",
+          "Climbazole",
+          "Clortermine"
+        ],
+        "disease": 37967,
+        "name": "ovarian endometrioid adenocarcinoma",
+        "popularity": 0.0151,
+        "positives": 15,
+        "similar_disease_top10": 1.0,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Cisplatin"
+          },
+          {
+            "a0_seed42_rank": 9,
+            "drug": "Doxorubicin"
+          },
+          {
+            "a0_seed42_rank": 7,
+            "drug": "Trabectedin"
+          }
+        ]
+      },
+      {
+        "A0": 0.1383,
+        "A0_blind": 0.0063,
+        "a0_seed42_top3": [
+          "Cisplatin",
+          "Climbazole",
+          "Clortermine"
+        ],
+        "disease": 36792,
+        "name": "ovarian mucinous adenocarcinoma",
+        "popularity": 0.0151,
+        "positives": 15,
+        "similar_disease_top10": 1.0,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Cisplatin"
+          },
+          {
+            "a0_seed42_rank": 11,
+            "drug": "Doxorubicin"
+          },
+          {
+            "a0_seed42_rank": 10,
+            "drug": "Trabectedin"
+          }
+        ]
+      },
+      {
+        "A0": 0.0832,
+        "A0_blind": 0.2292,
+        "a0_seed42_top3": [
+          "Pralatrexate",
+          "Mogamulizumab",
+          "Romidepsin"
+        ],
+        "disease": 35970,
+        "name": "lymphoma",
+        "popularity": 0.413,
+        "positives": 20,
+        "similar_disease_top10": 0.9333,
+        "targets": [
+          {
+            "a0_seed42_rank": 14,
+            "drug": "Betamethasone"
+          },
+          {
+            "a0_seed42_rank": 14,
+            "drug": "Triamcinolone"
+          },
+          {
+            "a0_seed42_rank": 14,
+            "drug": "Prednisone"
+          }
+        ]
+      },
+      {
+        "A0": 0.1951,
+        "A0_blind": 0.0077,
+        "a0_seed42_top3": [
+          "Cisplatin",
+          "Topotecan",
+          "Belotecan"
+        ],
+        "disease": 36794,
+        "name": "ovarian adenocarcinoma",
+        "popularity": 0.0151,
+        "positives": 15,
+        "similar_disease_top10": 1.0,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Cisplatin"
+          },
+          {
+            "a0_seed42_rank": 10,
+            "drug": "Doxorubicin"
+          },
+          {
+            "a0_seed42_rank": 7,
+            "drug": "Trabectedin"
+          }
+        ]
+      },
+      {
+        "A0": 0.2026,
+        "A0_blind": 0.0105,
+        "a0_seed42_top3": [
+          "Cisplatin",
+          "Topotecan",
+          "Belotecan"
+        ],
+        "disease": 37423,
+        "name": "ovarian clear cell adenocarcinoma",
+        "popularity": 0.0151,
+        "positives": 15,
+        "similar_disease_top10": 1.0,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Cisplatin"
+          },
+          {
+            "a0_seed42_rank": 9,
+            "drug": "Doxorubicin"
+          },
+          {
+            "a0_seed42_rank": 7,
+            "drug": "Trabectedin"
+          }
+        ]
+      },
+      {
+        "A0": 0.2169,
+        "A0_blind": 0.0085,
+        "a0_seed42_top3": [
+          "Cisplatin",
+          "Topotecan",
+          "Belotecan"
+        ],
+        "disease": 83816,
+        "name": "ovarian carcinosarcoma",
+        "popularity": 0.0151,
+        "positives": 15,
+        "similar_disease_top10": 1.0,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Cisplatin"
+          },
+          {
+            "a0_seed42_rank": 8,
+            "drug": "Doxorubicin"
+          },
+          {
+            "a0_seed42_rank": 7,
+            "drug": "Trabectedin"
+          }
+        ]
+      },
+      {
+        "A0": 0.2751,
+        "A0_blind": 0.0077,
+        "a0_seed42_top3": [
+          "Cisplatin",
+          "Topotecan",
+          "Belotecan"
+        ],
+        "disease": 37466,
+        "name": "ovarian small cell carcinoma",
+        "popularity": 0.0151,
+        "positives": 15,
+        "similar_disease_top10": 1.0,
+        "targets": [
+          {
+            "a0_seed42_rank": 1,
+            "drug": "Cisplatin"
+          },
+          {
+            "a0_seed42_rank": 9,
+            "drug": "Doxorubicin"
+          },
+          {
+            "a0_seed42_rank": 7,
+            "drug": "Trabectedin"
+          }
+        ]
+      },
+      {
+        "A0": 0.3578,
+        "A0_blind": 0.0152,
+        "a0_seed42_top3": [
+          "Arsenic trioxide",
+          "Aldesleukin",
+          "Enasidenib"
+        ],
+        "disease": 28520,
+        "name": "myeloid leukemia",
+        "popularity": 0.015,
+        "positives": 17,
+        "similar_disease_top10": 1.0,
+        "targets": [
+          {
+            "a0_seed42_rank": 3,
+            "drug": "Doxorubicin"
+          },
+          {
+            "a0_seed42_rank": 3,
+            "drug": "Glasdegib"
+          },
+          {
+            "a0_seed42_rank": 3,
+            "drug": "Gilteritinib"
+          }
+        ]
+      },
+      {
+        "A0": 0.0745,
+        "A0_blind": 0.1934,
+        "a0_seed42_top3": [
+          "Methotrexate",
+          "Ibrutinib",
+          "Benzylpenicillin"
+        ],
+        "disease": 32531,
+        "name": "mantle cell lymphoma",
+        "popularity": 0.3304,
+        "positives": 25,
+        "similar_disease_top10": 0.7033,
+        "targets": [
+          {
+            "a0_seed42_rank": 20,
+            "drug": "Betamethasone"
+          },
+          {
+            "a0_seed42_rank": 17,
+            "drug": "Triamcinolone"
+          },
+          {
+            "a0_seed42_rank": 17,
+            "drug": "Prednisone"
+          }
+        ]
+      },
+      {
+        "A0": 0.1376,
+        "A0_blind": 0.1562,
+        "a0_seed42_top3": [
+          "Methotrexate",
+          "Pralatrexate",
+          "Cortisone acetate"
+        ],
+        "disease": 35651,
+        "name": "B-cell neoplasm",
+        "popularity": 0.3304,
+        "positives": 25,
+        "similar_disease_top10": 0.7033,
+        "targets": [
+          {
+            "a0_seed42_rank": 13,
+            "drug": "Betamethasone"
+          },
+          {
+            "a0_seed42_rank": 12,
+            "drug": "Triamcinolone"
+          },
+          {
+            "a0_seed42_rank": 12,
+            "drug": "Prednisone"
+          }
+        ]
+      }
+    ],
+    "seed_agreement": {
+      "A0": {
+        "mean_abs_difference": 0.06287323495001458,
+        "pearson": 0.931753148130276,
+        "spearman": 0.9486917607075847
+      },
+      "A0_blind": {
+        "mean_abs_difference": 0.03543349045409536,
+        "pearson": 0.4360811133720374,
+        "spearman": 0.8236239987405121
+      }
+    }
+  },
+  "hubs_and_isolation": {
+    "candidates": 7870,
+    "hubs": {
+      "A0/seed42": {
+        "distinct_top1_drugs": 54,
+        "fully_isolated_max_score_spread_within_a_disease": 0.0,
+        "most_frequent_in_top10": [
+          {
+            "background_isolated": true,
+            "diseases": 146,
+            "drug": "Padeliporfin",
+            "fully_isolated": true,
+            "top1_of": 0
+          },
+          {
+            "background_isolated": true,
+            "diseases": 143,
+            "drug": "Hexamidine",
+            "fully_isolated": true,
+            "top1_of": 0
+          },
+          {
+            "background_isolated": true,
+            "diseases": 143,
+            "drug": "Clortermine",
+            "fully_isolated": true,
+            "top1_of": 0
+          },
+          {
+            "background_isolated": true,
+            "diseases": 141,
+            "drug": "Trepibutone",
+            "fully_isolated": true,
+            "top1_of": 0
+          },
+          {
+            "background_isolated": true,
+            "diseases": 141,
+            "drug": "Climbazole",
+            "fully_isolated": true,
+            "top1_of": 36
+          }
+        ],
+        "share_of_diseases_where_the_isolated_score_reaches_the_top10": 0.8435754189944135,
+        "top10_slots_held_by_background_isolated": 0.4798882681564246,
+        "top10_slots_held_by_fully_isolated": 0.4770949720670391,
+        "top1_share_of_most_common_drug": 0.2011173184357542
+      },
+      "A0/seed43": {
+        "distinct_top1_drugs": 44,
+        "fully_isolated_max_score_spread_within_a_disease": 0.0,
+        "most_frequent_in_top10": [
+          {
+            "background_isolated": true,
+            "diseases": 157,
+            "drug": "Hexamidine",
+            "fully_isolated": true,
+            "top1_of": 0
+          },
+          {
+            "background_isolated": true,
+            "diseases": 155,
+            "drug": "Clortermine",
+            "fully_isolated": true,
+            "top1_of": 0
+          },
+          {
+            "background_isolated": true,
+            "diseases": 155,
+            "drug": "Trepibutone",
+            "fully_isolated": true,
+            "top1_of": 0
+          },
+          {
+            "background_isolated": true,
+            "diseases": 155,
+            "drug": "Climbazole",
+            "fully_isolated": true,
+            "top1_of": 66
+          },
+          {
+            "background_isolated": true,
+            "diseases": 155,
+            "drug": "Padeliporfin",
+            "fully_isolated": true,
+            "top1_of": 0
+          }
+        ],
+        "share_of_diseases_where_the_isolated_score_reaches_the_top10": 0.8938547486033519,
+        "top10_slots_held_by_background_isolated": 0.5217877094972067,
+        "top10_slots_held_by_fully_isolated": 0.5189944134078213,
+        "top1_share_of_most_common_drug": 0.3687150837988827
+      },
+      "A0_blind/seed42": {
+        "distinct_top1_drugs": 24,
+        "fully_isolated_max_score_spread_within_a_disease": 0.0,
+        "most_frequent_in_top10": [
+          {
+            "background_isolated": false,
+            "diseases": 166,
+            "drug": "Betamethasone",
+            "fully_isolated": false,
+            "top1_of": 21
+          },
+          {
+            "background_isolated": false,
+            "diseases": 166,
+            "drug": "Methylprednisolone",
+            "fully_isolated": false,
+            "top1_of": 40
+          },
+          {
+            "background_isolated": false,
+            "diseases": 162,
+            "drug": "Triamcinolone",
+            "fully_isolated": false,
+            "top1_of": 26
+          },
+          {
+            "background_isolated": false,
+            "diseases": 162,
+            "drug": "Dexamethasone",
+            "fully_isolated": false,
+            "top1_of": 22
+          },
+          {
+            "background_isolated": false,
+            "diseases": 126,
+            "drug": "Prednisolone",
+            "fully_isolated": false,
+            "top1_of": 2
+          }
+        ],
+        "share_of_diseases_where_the_isolated_score_reaches_the_top10": 0.0,
+        "top10_slots_held_by_background_isolated": 0.0,
+        "top10_slots_held_by_fully_isolated": 0.0,
+        "top1_share_of_most_common_drug": 0.22346368715083798
+      },
+      "A0_blind/seed43": {
+        "distinct_top1_drugs": 44,
+        "fully_isolated_max_score_spread_within_a_disease": 0.0,
+        "most_frequent_in_top10": [
+          {
+            "background_isolated": false,
+            "diseases": 108,
+            "drug": "Sorafenib",
+            "fully_isolated": false,
+            "top1_of": 36
+          },
+          {
+            "background_isolated": false,
+            "diseases": 92,
+            "drug": "Methylprednisolone",
+            "fully_isolated": false,
+            "top1_of": 13
+          },
+          {
+            "background_isolated": false,
+            "diseases": 80,
+            "drug": "Betamethasone",
+            "fully_isolated": false,
+            "top1_of": 1
+          },
+          {
+            "background_isolated": false,
+            "diseases": 79,
+            "drug": "Triamcinolone",
+            "fully_isolated": false,
+            "top1_of": 2
+          },
+          {
+            "background_isolated": false,
+            "diseases": 75,
+            "drug": "Prednisone",
+            "fully_isolated": false,
+            "top1_of": 6
+          }
+        ],
+        "share_of_diseases_where_the_isolated_score_reaches_the_top10": 0.0,
+        "top10_slots_held_by_background_isolated": 0.0,
+        "top10_slots_held_by_fully_isolated": 0.0,
+        "top1_share_of_most_common_drug": 0.2011173184357542
+      }
+    },
+    "isolated_even_with_labels": 6,
+    "isolated_in_background": 130,
+    "sensitivity": {
+      "all candidates (primary)": {
+        "A0 minus A0_blind (pooled)": {
+          "ci95": [
+            0.3196448154507147,
+            0.4493492461443647
+          ],
+          "difference": 0.384855746778273,
+          "diseases": 179
+        },
+        "A0 minus similar_disease_top10 (pooled)": {
+          "ci95": [
+            0.02626921683567777,
+            0.12592783250106263
+          ],
+          "difference": 0.07561289222502134,
+          "diseases": 179
+        },
+        "A0_blind minus similar_disease_top10 (pooled)": {
+          "ci95": [
+            -0.3708861512068792,
+            -0.24867120995560169
+          ],
+          "difference": -0.3092428545532516,
+          "diseases": 179
+        },
+        "macro_mrr": {
+          "A0/seed42": 0.4294869075954216,
+          "A0/seed43": 0.4064021442612649,
+          "A0_blind/seed42": 0.04027047777042661,
+          "A0_blind/seed43": 0.02590708052971399
+        }
+      },
+      "without the 130 drugs isolated in the background": {
+        "A0 minus A0_blind (pooled)": {
+          "ci95": [
+            0.3761171233961891,
+            0.5073212460124835
+          ],
+          "difference": 0.4426871418676654,
+          "diseases": 179
+        },
+        "A0 minus similar_disease_top10 (pooled)": {
+          "ci95": [
+            0.08399452167047788,
+            0.184231711377166
+          ],
+          "difference": 0.13345322429929238,
+          "diseases": 179
+        },
+        "A0_blind minus similar_disease_top10 (pooled)": {
+          "ci95": [
+            -0.37087880798994277,
+            -0.24866148160505697
+          ],
+          "difference": -0.309233917568373,
+          "diseases": 179
+        },
+        "macro_mrr": {
+          "A0/seed42": 0.47410522875293504,
+          "A0/seed43": 0.4774644872522935,
+          "A0_blind/seed42": 0.040273756127213935,
+          "A0_blind/seed43": 0.025921676142683973
+        }
+      },
+      "without the 6 drugs isolated even with labels": {
+        "A0 minus A0_blind (pooled)": {
+          "ci95": [
+            0.3756311425938879,
+            0.5068336286515355
+          ],
+          "difference": 0.44218923603788274,
+          "diseases": 179
+        },
+        "A0 minus similar_disease_top10 (pooled)": {
+          "ci95": [
+            0.0835155325452262,
+            0.1836335717428745
+          ],
+          "difference": 0.13294675501476805,
+          "diseases": 179
+        },
+        "A0_blind minus similar_disease_top10 (pooled)": {
+          "ci95": [
+            -0.370885843875861,
+            -0.24867080153934987
+          ],
+          "difference": -0.3092424810231147,
+          "diseases": 179
+        },
+        "macro_mrr": {
+          "A0/seed42": 0.473586644469586,
+          "A0/seed43": 0.476970132966594,
+          "A0_blind/seed42": 0.040270619081596806,
+          "A0_blind/seed43": 0.02590768627881777
+        }
+      }
+    }
+  },
+  "paired_contrasts": {
+    "contraindication/pooled": {
+      "ap": {
+        "ci95": [
+          0.3229561093974152,
+          0.5051830923880892
+        ],
+        "difference": 0.4169194442340473,
+        "diseases": 93
+      },
+      "mrr": {
+        "ci95": [
+          0.3121693648069688,
+          0.4951276955943227
+        ],
+        "difference": 0.4057238323332836,
+        "diseases": 93
+      },
+      "recall@100": {
+        "ci95": [
+          0.34797996815412463,
+          0.5320915282928494
+        ],
+        "difference": 0.44144585057679286,
+        "diseases": 93
+      },
+      "recall@20": {
+        "ci95": [
+          0.32067435025852364,
+          0.5172095846326534
+        ],
+        "difference": 0.4205434427367789,
+        "diseases": 93
+      }
+    },
+    "contraindication/seed42": {
+      "ap": {
+        "ci95": [
+          0.32376337085030754,
+          0.5119765082981523
+        ],
+        "difference": 0.4197317086548665,
+        "diseases": 93
+      },
+      "mrr": {
+        "ci95": [
+          0.322471817715533,
+          0.5079881025314297
+        ],
+        "difference": 0.4164167355066533,
+        "diseases": 93
+      },
+      "recall@100": {
+        "ci95": [
+          0.32322294085982545,
+          0.5199729777049652
+        ],
+        "difference": 0.42323623251573167,
+        "diseases": 93
+      },
+      "recall@20": {
+        "ci95": [
+          0.31686297412912967,
+          0.5178135310315116
+        ],
+        "difference": 0.4188932273238301,
+        "diseases": 93
+      }
+    },
+    "contraindication/seed43": {
+      "ap": {
+        "ci95": [
+          0.3195171349716167,
+          0.5038132014709291
+        ],
+        "difference": 0.4141071798132283,
+        "diseases": 93
+      },
+      "mrr": {
+        "ci95": [
+          0.3004952091428196,
+          0.48593371690448633
+        ],
+        "difference": 0.39503092915991384,
+        "diseases": 93
+      },
+      "recall@100": {
+        "ci95": [
+          0.3623588537612572,
+          0.5523259939622418
+        ],
+        "difference": 0.45965546863785406,
+        "diseases": 93
+      },
+      "recall@20": {
+        "ci95": [
+          0.32071287852259306,
+          0.5202884212828238
+        ],
+        "difference": 0.4221936581497278,
+        "diseases": 93
+      }
+    },
+    "indication/pooled": {
+      "ap": {
+        "ci95": [
+          0.3550764646150455,
+          0.4828874782144856
+        ],
+        "difference": 0.41964563526490384,
+        "diseases": 179
+      },
+      "mrr": {
+        "ci95": [
+          0.3196448154507147,
+          0.4493492461443647
+        ],
+        "difference": 0.384855746778273,
+        "diseases": 179
+      },
+      "recall@100": {
+        "ci95": [
+          0.4290619250827754,
+          0.5570256004365999
+        ],
+        "difference": 0.49355227739976165,
+        "diseases": 179
+      },
+      "recall@20": {
+        "ci95": [
+          0.40859001453188504,
+          0.5466261137897789
+        ],
+        "difference": 0.47905784379157257,
+        "diseases": 179
+      }
+    },
+    "indication/seed42": {
+      "ap": {
+        "ci95": [
+          0.3593270205758539,
+          0.48962840128875607
+        ],
+        "difference": 0.42533883874119105,
+        "diseases": 179
+      },
+      "mrr": {
+        "ci95": [
+          0.3215894349359648,
+          0.45635384673552976
+        ],
+        "difference": 0.38921642982499494,
+        "diseases": 179
+      },
+      "recall@100": {
+        "ci95": [
+          0.4418790798969898,
+          0.575916222400323
+        ],
+        "difference": 0.5097883519873592,
+        "diseases": 179
+      },
+      "recall@20": {
+        "ci95": [
+          0.41100322679446033,
+          0.5571182339745263
+        ],
+        "difference": 0.4847990931108353,
+        "diseases": 179
+      }
+    },
+    "indication/seed43": {
+      "ap": {
+        "ci95": [
+          0.3497788327645889,
+          0.47667448530226286
+        ],
+        "difference": 0.4139524317886167,
+        "diseases": 179
+      },
+      "mrr": {
+        "ci95": [
+          0.314777308026701,
+          0.4459395485775809
+        ],
+        "difference": 0.3804950637315509,
+        "diseases": 179
+      },
+      "recall@100": {
+        "ci95": [
+          0.4087397268352869,
+          0.5448150788186893
+        ],
+        "difference": 0.4773162028121642,
+        "diseases": 179
+      },
+      "recall@20": {
+        "ci95": [
+          0.40345648105157844,
+          0.5419009760201409
+        ],
+        "difference": 0.47331659447230995,
+        "diseases": 179
+      }
+    },
+    "off-label use/pooled": {
+      "ap": {
+        "ci95": [
+          0.4767539337893642,
+          0.6502863398614191
+        ],
+        "difference": 0.5647528965229962,
+        "diseases": 91
+      },
+      "mrr": {
+        "ci95": [
+          0.46261845097859833,
+          0.6369214264798924
+        ],
+        "difference": 0.5509820832747169,
+        "diseases": 91
+      },
+      "recall@100": {
+        "ci95": [
+          0.4748974834689121,
+          0.6379775878883021
+        ],
+        "difference": 0.556764862122005,
+        "diseases": 91
+      },
+      "recall@20": {
+        "ci95": [
+          0.5850950834879406,
+          0.753319091622663
+        ],
+        "difference": 0.6715700965700966,
+        "diseases": 91
+      }
+    },
+    "off-label use/seed42": {
+      "ap": {
+        "ci95": [
+          0.5317353751420536,
+          0.7168153735267631
+        ],
+        "difference": 0.6268010856185169,
+        "diseases": 91
+      },
+      "mrr": {
+        "ci95": [
+          0.5313302774418381,
+          0.7176865995212107
+        ],
+        "difference": 0.6271224570292228,
+        "diseases": 91
+      },
+      "recall@100": {
+        "ci95": [
+          0.4334177627927628,
+          0.6090693235336092
+        ],
+        "difference": 0.5203851703851704,
+        "diseases": 91
+      },
+      "recall@20": {
+        "ci95": [
+          0.5779696493982208,
+          0.7615564495028782
+        ],
+        "difference": 0.6719728684014399,
+        "diseases": 91
+      }
+    },
+    "off-label use/seed43": {
+      "ap": {
+        "ci95": [
+          0.41105953638977255,
+          0.5923844226990198
+        ],
+        "difference": 0.5027047074274759,
+        "diseases": 91
+      },
+      "mrr": {
+        "ci95": [
+          0.37910858160938693,
+          0.5678394899372962
+        ],
+        "difference": 0.4748417095202112,
+        "diseases": 91
+      },
+      "recall@100": {
+        "ci95": [
+          0.49361827656470514,
+          0.6858741060526774
+        ],
+        "difference": 0.5931445538588396,
+        "diseases": 91
+      },
+      "recall@20": {
+        "ci95": [
+          0.5879237131915704,
+          0.7523284255427112
+        ],
+        "difference": 0.6711673247387533,
+        "diseases": 91
+      }
+    }
+  },
+  "routes": {
+    "by_drug_popularity": {
+      "1 to 2": {
+        "A0/pooled": {
+          "ci95": [
+            0.336175092378397,
+            0.5331982453846149
+          ],
+          "pair_mrr": 0.4335547974004646
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.013332943902606677,
+            0.038255883338166354
+          ],
+          "pair_mrr": 0.0249826834354733
+        },
+        "diseases": 87,
+        "pairs": 219,
+        "popularity": {
+          "ci95": [
+            0.0007080238011229357,
+            0.0007438204034987583
+          ],
+          "pair_mrr": 0.0007259524149764624
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.1524381651391907,
+            0.26099335392410433
+          ],
+          "pair_mrr": 0.204098331503944
+        }
+      },
+      "10 or more": {
+        "A0/pooled": {
+          "ci95": [
+            0.2422414724680459,
+            0.43249367569292574
+          ],
+          "pair_mrr": 0.32795951814978946
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.08727879164143457,
+            0.16541940581148812
+          ],
+          "pair_mrr": 0.12768764361796545
+        },
+        "diseases": 89,
+        "pairs": 435,
+        "popularity": {
+          "ci95": [
+            0.1809768865721883,
+            0.35207053697243756
+          ],
+          "pair_mrr": 0.2699804651365167
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.4696482454558022,
+            0.7173084855716025
+          ],
+          "pair_mrr": 0.5935788112438521
+        }
+      },
+      "3 to 9": {
+        "A0/pooled": {
+          "ci95": [
+            0.24931575999084687,
+            0.40976336640816663
+          ],
+          "pair_mrr": 0.32469039931146093
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.012311029906478935,
+            0.041760192285328394
+          ],
+          "pair_mrr": 0.025234265765163116
+        },
+        "diseases": 107,
+        "pairs": 228,
+        "popularity": {
+          "ci95": [
+            0.003513262248426735,
+            0.004184588447438405
+          ],
+          "pair_mrr": 0.003841740802665185
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.2923817675091549,
+            0.47559422766677006
+          ],
+          "pair_mrr": 0.3822899263190683
+        }
+      },
+      "drug has 0 training indications": {
+        "A0/pooled": {
+          "ci95": [
+            0.0018738262349643443,
+            0.010753626799881996
+          ],
+          "pair_mrr": 0.00549137328733184
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.0037834964206480666,
+            0.03453225705338624
+          ],
+          "pair_mrr": 0.016137947934061782
+        },
+        "diseases": 51,
+        "pairs": 123,
+        "popularity": {
+          "ci95": [
+            0.00012717233556269438,
+            0.00012731530410326538
+          ],
+          "pair_mrr": 0.0001272530004784362
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.00012717233556269438,
+            0.00012731530410326538
+          ],
+          "pair_mrr": 0.0001272530004784362
+        }
+      }
+    },
+    "by_drug_popularity_without_isolated": {
+      "1 to 2": {
+        "A0/pooled": {
+          "ci95": [
+            0.4005190150420894,
+            0.6081557238067792
+          ],
+          "pair_mrr": 0.5050512071291343
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.013333475802676931,
+            0.03825620690590626
+          ],
+          "pair_mrr": 0.02498309994190027
+        },
+        "diseases": 87,
+        "pairs": 219,
+        "popularity": {
+          "ci95": [
+            0.0007080238011229357,
+            0.0007438204034987583
+          ],
+          "pair_mrr": 0.0007259524149764624
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.1524381651391907,
+            0.26099335392410433
+          ],
+          "pair_mrr": 0.204098331503944
+        }
+      },
+      "10 or more": {
+        "A0/pooled": {
+          "ci95": [
+            0.34221906015617437,
+            0.5472691680106426
+          ],
+          "pair_mrr": 0.43840192034402536
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.08727899161942493,
+            0.1654195795137922
+          ],
+          "pair_mrr": 0.1276878306051052
+        },
+        "diseases": 89,
+        "pairs": 435,
+        "popularity": {
+          "ci95": [
+            0.1809768865721883,
+            0.35207053697243756
+          ],
+          "pair_mrr": 0.2699804651365167
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.4696482454558022,
+            0.7173084855716025
+          ],
+          "pair_mrr": 0.5935788112438521
+        }
+      },
+      "3 to 9": {
+        "A0/pooled": {
+          "ci95": [
+            0.3198171106055048,
+            0.4883101269181057
+          ],
+          "pair_mrr": 0.40088824620512586
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.012311465265277209,
+            0.0417606221848709
+          ],
+          "pair_mrr": 0.025234710432799106
+        },
+        "diseases": 107,
+        "pairs": 228,
+        "popularity": {
+          "ci95": [
+            0.003513262248426735,
+            0.004184588447438405
+          ],
+          "pair_mrr": 0.003841740802665185
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.2923817675091549,
+            0.47559422766677006
+          ],
+          "pair_mrr": 0.3822899263190683
+        }
+      },
+      "drug has 0 training indications": {
+        "A0/pooled": {
+          "ci95": [
+            0.001995765115370303,
+            0.04641720572973698
+          ],
+          "pair_mrr": 0.01938054608451767
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.0037838618196829182,
+            0.03453276863726784
+          ],
+          "pair_mrr": 0.016138478786241937
+        },
+        "diseases": 51,
+        "pairs": 123,
+        "popularity": {
+          "ci95": [
+            0.00012717233556269438,
+            0.00012731530410326538
+          ],
+          "pair_mrr": 0.0001272530004784362
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.00012717233556269438,
+            0.00012731530410326538
+          ],
+          "pair_mrr": 0.0001272530004784362
+        }
+      }
+    },
+    "by_route": {
+      "both": {
+        "A0/pooled": {
+          "ci95": [
+            0.6689808042199346,
+            0.9875
+          ],
+          "pair_mrr": 0.8276268176268176
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.029167529803272453,
+            0.16860494478859112
+          ],
+          "pair_mrr": 0.096399081628906
+        },
+        "diseases": 20,
+        "pairs": 75,
+        "popularity": {
+          "ci95": [
+            0.00952424053287382,
+            0.254787645736094
+          ],
+          "pair_mrr": 0.10845199494218115
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.401538205019362,
+            0.7799323243063274
+          ],
+          "pair_mrr": 0.5742996900845192
+        }
+      },
+      "either route": {
+        "A0/pooled": {
+          "ci95": [
+            0.4432002779445821,
+            0.6489911836051087
+          ],
+          "pair_mrr": 0.5446040978107812
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.05138308204823327,
+            0.11024248959867435
+          ],
+          "pair_mrr": 0.07907996712558328
+        },
+        "diseases": 97,
+        "pairs": 399,
+        "popularity": {
+          "ci95": [
+            0.02326468138529507,
+            0.14174272704716928
+          ],
+          "pair_mrr": 0.08153479891638102
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.34950882260844374,
+            0.5853589428906905
+          ],
+          "pair_mrr": 0.4663457108441902
+        }
+      },
+      "neighbour only": {
+        "A0/pooled": {
+          "ci95": [
+            0.5599983166911653,
+            0.9045334089264001
+          ],
+          "pair_mrr": 0.7340418502437733
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.008869221793900784,
+            0.1119587347357647
+          ],
+          "pair_mrr": 0.05150229905583988
+        },
+        "diseases": 36,
+        "pairs": 130,
+        "popularity": {
+          "ci95": [
+            0.010987219497009811,
+            0.2561552731830396
+          ],
+          "pair_mrr": 0.1405456843214817
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.3072032191131876,
+            0.7088037221097655
+          ],
+          "pair_mrr": 0.504503892388664
+        }
+      },
+      "neighbour route": {
+        "A0/pooled": {
+          "ci95": [
+            0.612457279665053,
+            0.930383355398069
+          ],
+          "pair_mrr": 0.7682802529448871
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.023205200378593353,
+            0.11240004706967607
+          ],
+          "pair_mrr": 0.06792795121671773
+        },
+        "diseases": 41,
+        "pairs": 205,
+        "popularity": {
+          "ci95": [
+            0.012573347444436481,
+            0.22903574412905342
+          ],
+          "pair_mrr": 0.12880409064612786
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.349769193480483,
+            0.7072553742631563
+          ],
+          "pair_mrr": 0.530038940326172
+        }
+      },
+      "no route": {
+        "A0/pooled": {
+          "ci95": [
+            0.12046950524170444,
+            0.20371368144590205
+          ],
+          "pair_mrr": 0.15679654448302538
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.03814405140371176,
+            0.08059858413787921
+          ],
+          "pair_mrr": 0.061387468570004426
+        },
+        "diseases": 135,
+        "pairs": 606,
+        "popularity": {
+          "ci95": [
+            0.08788245985346767,
+            0.18680935411182897
+          ],
+          "pair_mrr": 0.14184764054075097
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.24205031254731424,
+            0.43738861867587797
+          ],
+          "pair_mrr": 0.33665038644127715
+        }
+      },
+      "protein only": {
+        "A0/pooled": {
+          "ci95": [
+            0.21804943620675346,
+            0.4130527649340713
+          ],
+          "pair_mrr": 0.3082452740865973
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.05552360109411888,
+            0.1329582954822051
+          ],
+          "pair_mrr": 0.09086431383340515
+        },
+        "diseases": 64,
+        "pairs": 194,
+        "popularity": {
+          "ci95": [
+            0.013172268738999416,
+            0.055934398567637336
+          ],
+          "pair_mrr": 0.031585289614328924
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.2789866436119987,
+            0.5340176540537288
+          ],
+          "pair_mrr": 0.3990410095874568
+        }
+      },
+      "protein route": {
+        "A0/pooled": {
+          "ci95": [
+            0.35194115752778543,
+            0.5599301631792151
+          ],
+          "pair_mrr": 0.4530542546275509
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.060782409860929996,
+            0.1292450716608184
+          ],
+          "pair_mrr": 0.09240746470575668
+        },
+        "diseases": 78,
+        "pairs": 269,
+        "popularity": {
+          "ci95": [
+            0.01869427027490748,
+            0.102460792477537
+          ],
+          "pair_mrr": 0.05301652715926913
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.3405689210608167,
+            0.5644780822029046
+          ],
+          "pair_mrr": 0.4479049539639612
+        }
+      }
+    },
+    "by_route_without_isolated": {
+      "both": {
+        "A0/pooled": {
+          "ci95": [
+            0.6699704812096117,
+            0.9875
+          ],
+          "pair_mrr": 0.8280663780663781
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.0291675530004445,
+            0.16860497913375638
+          ],
+          "pair_mrr": 0.09639913171381735
+        },
+        "diseases": 20,
+        "pairs": 75,
+        "popularity": {
+          "ci95": [
+            0.00952424053287382,
+            0.254787645736094
+          ],
+          "pair_mrr": 0.10845199494218115
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.401538205019362,
+            0.7799323243063274
+          ],
+          "pair_mrr": 0.5742996900845192
+        }
+      },
+      "either route": {
+        "A0/pooled": {
+          "ci95": [
+            0.505920647158594,
+            0.7161068545874604
+          ],
+          "pair_mrr": 0.6099808403198514
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.05138324128001604,
+            0.11024263386064141
+          ],
+          "pair_mrr": 0.07908012004605856
+        },
+        "diseases": 97,
+        "pairs": 399,
+        "popularity": {
+          "ci95": [
+            0.02326468138529507,
+            0.14174272704716928
+          ],
+          "pair_mrr": 0.08153479891638102
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.34950882260844374,
+            0.5853589428906905
+          ],
+          "pair_mrr": 0.4663457108441902
+        }
+      },
+      "neighbour only": {
+        "A0/pooled": {
+          "ci95": [
+            0.565788177449546,
+            0.9135384751195132
+          ],
+          "pair_mrr": 0.7413710061306216
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.008869606042061705,
+            0.1119590408556834
+          ],
+          "pair_mrr": 0.05150266382038027
+        },
+        "diseases": 36,
+        "pairs": 130,
+        "popularity": {
+          "ci95": [
+            0.010987219497009811,
+            0.2561552731830396
+          ],
+          "pair_mrr": 0.1405456843214817
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.3072032191131876,
+            0.7088037221097655
+          ],
+          "pair_mrr": 0.504503892388664
+        }
+      },
+      "neighbour route": {
+        "A0/pooled": {
+          "ci95": [
+            0.616952116758233,
+            0.9360295341765152
+          ],
+          "pair_mrr": 0.773088825131508
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.02320542961854502,
+            0.11240027429031524
+          ],
+          "pair_mrr": 0.06792820085456457
+        },
+        "diseases": 41,
+        "pairs": 205,
+        "popularity": {
+          "ci95": [
+            0.012573347444436481,
+            0.22903574412905342
+          ],
+          "pair_mrr": 0.12880409064612786
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.349769193480483,
+            0.7072553742631563
+          ],
+          "pair_mrr": 0.530038940326172
+        }
+      },
+      "no route": {
+        "A0/pooled": {
+          "ci95": [
+            0.19324751873690207,
+            0.3199836127670945
+          ],
+          "pair_mrr": 0.250354821330817
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.03814452220911049,
+            0.08059903860562885
+          ],
+          "pair_mrr": 0.06138792767575167
+        },
+        "diseases": 135,
+        "pairs": 606,
+        "popularity": {
+          "ci95": [
+            0.08788245985346767,
+            0.18680935411182897
+          ],
+          "pair_mrr": 0.14184764054075097
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.24205031254731424,
+            0.43738861867587797
+          ],
+          "pair_mrr": 0.33665038644127715
+        }
+      },
+      "protein only": {
+        "A0/pooled": {
+          "ci95": [
+            0.3104633110814358,
+            0.5734923962115278
+          ],
+          "pair_mrr": 0.43762446461681226
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.055523643390136636,
+            0.13295838921439243
+          ],
+          "pair_mrr": 0.09086436455253419
+        },
+        "diseases": 64,
+        "pairs": 194,
+        "popularity": {
+          "ci95": [
+            0.013172268738999416,
+            0.055934398567637336
+          ],
+          "pair_mrr": 0.031585289614328924
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.2789866436119987,
+            0.5340176540537288
+          ],
+          "pair_mrr": 0.3990410095874568
+        }
+      },
+      "protein route": {
+        "A0/pooled": {
+          "ci95": [
+            0.4350935741227272,
+            0.6616406106849343
+          ],
+          "pair_mrr": 0.5464837341659476
+        },
+        "A0_blind/pooled": {
+          "ci95": [
+            0.060782458236154455,
+            0.1292451005417178
+          ],
+          "pair_mrr": 0.09240751524805924
+        },
+        "diseases": 78,
+        "pairs": 269,
+        "popularity": {
+          "ci95": [
+            0.01869427027490748,
+            0.102460792477537
+          ],
+          "pair_mrr": 0.05301652715926913
+        },
+        "similar_disease_top10": {
+          "ci95": [
+            0.3405689210608167,
+            0.5644780822029046
+          ],
+          "pair_mrr": 0.4479049539639612
+        }
+      }
+    },
+    "test_pairs": 1005,
+    "validation_route_check": {
+      "both": 94,
+      "neighbour": 450,
+      "pairs": 882,
+      "protein": 164
+    }
+  },
+  "runs": {
+    "A0/seed42": {
+      "best_epoch": 1,
+      "epochs_trained": 3,
+      "model_seed": 42,
+      "validation_macro_mrr": [
+        0.44201410085766674,
+        0.4218538199649216,
+        0.4417489140212761
+      ]
+    },
+    "A0/seed43": {
+      "best_epoch": 1,
+      "epochs_trained": 1,
+      "model_seed": 43,
+      "validation_macro_mrr": [
+        0.4237650679798117
+      ]
+    },
+    "A0_blind/seed42": {
+      "best_epoch": 3,
+      "epochs_trained": 3,
+      "model_seed": 42,
+      "validation_macro_mrr": [
+        0.03545299349032025,
+        0.037510760934271026,
+        0.04880981299572898
+      ]
+    },
+    "A0_blind/seed43": {
+      "best_epoch": 1,
+      "epochs_trained": 1,
+      "model_seed": 43,
+      "validation_macro_mrr": [
+        0.03535132172139247
+      ]
+    }
+  },
+  "unique_neighbourhood": {
+    "A0 minus A0_blind/pooled": {
+      "ci95": [
+        0.3205788506132299,
+        0.4530139735067212
+      ],
+      "difference": 0.3869288963946819,
+      "diseases": 178
+    },
+    "A0 minus A0_blind/seed42": {
+      "ci95": [
+        0.3206700642684411,
+        0.45834639409398414
+      ],
+      "difference": 0.3899493093851788,
+      "diseases": 178
+    },
+    "A0 minus A0_blind/seed43": {
+      "ci95": [
+        0.3185220782076567,
+        0.45010385785460805
+      ],
+      "difference": 0.38390848340418493,
+      "diseases": 178
+    },
+    "A0/seed42": {
+      "diseases": 178,
+      "macro_mrr": 0.43164422541241826,
+      "pairs": 947
+    },
+    "A0/seed43": {
+      "diseases": 178,
+      "macro_mrr": 0.4106092382900909,
+      "pairs": 947
+    },
+    "A0_blind/seed42": {
+      "diseases": 178,
+      "macro_mrr": 0.0416949160272394,
+      "pairs": 947
+    },
+    "A0_blind/seed43": {
+      "diseases": 178,
+      "macro_mrr": 0.026700754885905842,
+      "pairs": 947
+    }
+  }
+}
