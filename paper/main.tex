@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+
+% Model names used throughout the text
+\newcommand{\Afull}{\textsf{A0}}
+\newcommand{\Ablind}{\textsf{A0-blind}}
+
+% All results come from this generated file. Do not type results by hand.
+\input{generated/numbers}
+
+\title{Does BioPathNet Need Known Treatments?\\A Controlled Test on Cancer Drug Repurposing}
+\author{Varun Goyal}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computer models can suggest existing drugs that might treat a disease.
+BioPathNet is a recent graph model of this kind.
+It ranks drugs for a disease by following paths in a knowledge graph.
+That graph also contains the known treatments of other diseases, so the model may simply reuse them.
+We measure how much the model depends on these known treatments.
+We hide all treatments of \TestDiseases{} cancer diseases and train two models with the same settings.
+One model can use the known treatments of the other diseases as links in the graph.
+The other model, called \Ablind, cannot.
+The mean reciprocal rank (MRR, where 1 is perfect) falls from \AzeroMeanPooledTwo{} to \BlindMeanPooledTwo{}.
+This is no better than ranking drugs by how often they are used in training (\PopMean{}).
+The full model beats a simple gene-overlap rule by only \HthreeDiffPooled{} MRR, and it works best when a related disease already has the same drug.
+We also find that six drugs with no links in the graph crowd the top of its rankings and lower its score.
+In this benchmark, the model's accuracy comes mostly from known treatments, not from new discovery.
+We release the code, the run outputs and the model weights.
+\end{abstract}
+
+\section{Introduction}
+
+Drug repurposing looks for new uses for drugs that already exist.
+Many recent methods store medical knowledge as a graph.
+The nodes are things such as drugs, genes and diseases.
+The edges are known relations between them, for example ``this drug treats this disease'' \citep{primekg2023}.
+A model learns from the graph and then ranks drugs for diseases it has not seen.
+
+BioPathNet is a recent model of this kind \citep{biopathnet2026}.
+It builds on the Neural Bellman-Ford Network \citep{nbfnet2021}.
+To rank drugs for a disease, it starts at the disease node and follows paths through the graph to every drug.
+Like TxGNN \citep{txgnn2024}, it is tested by hiding all treatment links of a whole group of diseases, for example all cancers.
+The model must then rank the right drugs for these diseases.
+
+There is a catch.
+Hiding the treatments of the test diseases does not hide the treatments of the \emph{other} diseases.
+Those links stay in the graph, and the model can walk through them.
+A path such as ``test disease, similar disease, drug that treats the similar disease'' lets the model reuse a known treatment.
+This is not always bad, because it may follow real biology.
+But it means that a high score does not show that the model found something new.
+The authors of BioPathNet themselves name the removal of such edges from message passing as a possible improvement \citep{biopathnet2026}.
+A study of a different method reports that most of its signal comes from what already works in related diseases \citep{orevid2026}.
+
+\paragraph{Our question.}
+How much does BioPathNet depend on the known treatments that sit in its graph?
+
+We answer it with a controlled test.
+We train the same BioPathNet model twice on the same data.
+In the first model, called \Afull, the known treatments of the training diseases are edges in the graph, as in the standard setup.
+In the second model, called \Ablind, the same treatments are still used to train the model, but they are not edges in the graph.
+Nothing else differs.
+We compare the two models on \TestDiseases{} held-out cancer diseases, and we add two simple baselines that need no learning.
+
+\paragraph{What we found.}
+\begin{itemize}
+\item Without the treatment links in the graph, the MRR falls from \AzeroMeanPooled{} to \BlindMeanPooled{}.
+\item The blind model is no better than ranking drugs by popularity (MRR \PopMean{}).
+\item With the links, the model beats a simple gene-overlap rule (\RuleMean{}) by only \HthreeDiffPooled{}.
+\item The full model works best where a related disease already has the same drug (MRR \RouteNearAzero{}). It works poorly where no path exists (\RouteNoneAzero{}).
+\item Six drugs with no edges in the graph take about half of the top-10 places in the full model's rankings, and this lowers its score.
+\end{itemize}
+
+\paragraph{Contributions.}
+(1) A controlled test of label access in BioPathNet on a corrected cancer benchmark, with paired confidence intervals and matching baselines.
+(2) A failure analysis that explains the result.
+(3) A warning that drugs without edges can distort rankings.
+(4) Code, run outputs and model weights for all of it.
+
+\section{Background and related work}
+
+\paragraph{How treatments are used.}
+In BioPathNet, the known treatments of the training diseases are used in two ways.
+They are targets that the model learns to predict.
+They are also edges of the graph over which the model passes messages.
+We call the second use \emph{label access}.
+Our two models differ only in label access.
+
+\paragraph{Testing on unseen diseases.}
+TxGNN introduced the test in which all treatments of a group of diseases are hidden \citep{txgnn2024}, and BioPathNet uses the same split \citep{biopathnet2026}.
+An independent reanalysis found test diseases whose treatments remained in the training data \citep{reanalysis2026}.
+KG-Bench reports that true drug--disease pairs sit on well-connected nodes, so simple degree information already gives a strong score \citep{kgbench2026}.
+These findings are why we fix the holdout (Section~\ref{sec:holdout}) and why we compare against simple baselines that need no learning.
+
+\section{The benchmark}
+
+\subsection{Data}
+We use PrimeKG \citep{primekg2023}.
+Following TxGNN, we split by disease area and take the cancer area.
+All treatment-type links of the test diseases are removed from training and from the graph.
+The split seed is 42 and is the same for every run.
+
+The test set has \TestDiseases{} diseases with 1,005 known treatments (``indications'').
+We also score \ContraDiseases{} diseases with contraindications and \OffDiseases{} diseases with off-label uses.
+We choose the training epoch on a validation set of 154 other diseases with 882 indications.
+The training labels are 32,600 drug--disease links (7,073 indications, 23,637 contraindications and 1,890 off-label uses).
+Every ranking has \Candidates{} candidate drugs.
+
+The graph without treatment links has 3,981,318 edges, counted before we add reverse edges.
+\Afull{} adds the 32,600 training links to this graph.
+To fit our GPU budget we use a slimmed graph.
+It drops drug--drug edges, except for drugs that would otherwise have no connection (Appendix~\ref{app:details}).
+
+\subsection{Fixing the holdout}\label{sec:holdout}
+TxGNN-style splits find the nodes of a disease area in two steps.
+They take the individual disease nodes, and then they add merged (``grouped'') disease nodes.
+We found that in the public TxGNN code \citep{txgnn_code} the second step never matches when it is run with a current version of pandas (2.2.3), because one side of the comparison is text and the other is a number.
+No grouped node is hidden.
+BioPathNet reuses this code.
+For cancers, 92 of the 2,475 held-out nodes are grouped nodes, and 272 labels (11\%) on them would stay in training.
+We hide all of them.
+Our test set therefore has 179 diseases, against 157 for a split that keeps the problem.
+On the uncorrected split the gene-overlap rule below scores 0.47 MRR over test pairs, and on ours it scores 0.39.
+The two splits differ in other ways too, so this is only a rough guide.
+The evidence and the code to check it are in the repository (\texttt{docs/reports/txgnn\_holdout.md} and \texttt{scripts/verify\_txgnn\_holdout.py}).
+
+\subsection{How we score}
+For each test disease we score all candidate drugs and sort them.
+The \emph{rank} of a correct drug is its position in the sorted list.
+Other known treatments of the same disease are not counted as mistakes, and treatments from the training and validation data are removed from the list.
+If several drugs share the same score as the correct drug, we place the correct drug behind all of them.
+
+\emph{Mean reciprocal rank} (MRR) is the average of $1/\text{rank}$ over the correct drugs, so 1 is perfect and values near 0 are poor.
+We compute it for each disease first and then average over diseases, so every disease counts equally.
+We also report Recall@20, the share of correct drugs found in the top 20.
+
+To compare two models we use a paired bootstrap.
+Both models are scored on the same diseases.
+We resample the diseases with replacement 10,000 times and recompute the difference each time.
+The 2.5th and 97.5th percentiles give a 95\% confidence interval (CI).
+This interval reflects which diseases were in the test set. It does not reflect random changes from training.
+We show the two training seeds separately for that reason.
+
+\section{Models, baselines and training}
+
+\subsection{The two models}
+Both models are BioPathNet \citep{biopathnet2026,biopathnet_code} with the same settings: six layers of width 32, \Params{} trainable parameters, a binary cross-entropy loss with 64 sampled wrong drugs per true pair, and the Adam optimiser with a learning rate of 0.001 (Appendix~\ref{app:details}).
+The code is built on TorchDrug \citep{torchdrug2022}.
+The configuration files of the two models differ in one line, which switches label access on or off.
+
+\subsection{Baselines}
+Both baselines use only the training treatments.
+\emph{Popularity} ranks a drug by the number of training diseases it treats.
+The \emph{gene-overlap rule} finds the 10 training diseases that share the most genes with the test disease, and ranks a drug by how many of these diseases it treats, weighted by gene overlap.
+We computed both baselines before training.
+
+\subsection{Training and the epoch check}\label{sec:epochs}
+We trained with two seeds, 42 and 43.
+We selected, for each run, the epoch with the best validation MRR.
+For seed 42 we trained both models for 3 epochs, and we then continued \Ablind{} to 5 epochs to see whether more training helps.
+Table~\ref{tab:epochs} shows that it does not change the picture.
+The validation MRR of \Afull{} was \AzeroValFirst{} after one epoch and never went higher (best over three epochs: \AzeroValBest{}).
+The validation MRR of \Ablind{} rose a little up to epoch 3, from \BlindValFirst{} to \BlindBestVal{}, and then did not improve (\BlindLastVal{} at epoch 5).
+This movement of about 0.01 is small next to the gap of \HoneDiffPooled{} between the two models, so we used one epoch per model for seed 43.
+
+\begin{table}[t]
+\centering\small
+\input{generated/table_epochs}
+\caption{Validation MRR after each epoch. \Afull{} does not improve after epoch 1, and \Ablind{} does not improve after epoch 3.}\label{tab:epochs}
+\end{table}
+
+Each epoch takes about \HoursPerEpoch{} hours on one NVIDIA L40S GPU (48\,GB) with PyTorch \TorchVersion{} and CUDA \CudaVersion{}.
+The four main runs took about \HoursMain{} hours in total, and the 5-epoch check took about \HoursExt{} more.
+
+\section{Results}
+
+\subsection{Without treatment links the model loses almost all its accuracy}
+Table~\ref{tab:main} and Figure~\ref{fig:main} show the main result.
+The full model reaches an MRR of \AzeroMeanPooled{} (average of two seeds).
+The blind model reaches \BlindMeanPooled{}.
+The difference is \HoneDiffPooled{} (95\% CI \HoneCIPooled{}).
+Both seeds agree: \HoneDiffSeedA{} for seed 42 and \HoneDiffSeedB{} for seed 43, and both intervals are far from zero.
+Recall@20 shows the same picture, with a difference of \HoneRecallTwentyDiffPooled{}.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/table_main}}
+\caption{Test results on \TestDiseases{} cancer diseases (indications). MRR of each model, and the difference \Afull{} minus \Ablind{} with a 95\% confidence interval.}\label{tab:main}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_main}
+\caption{MRR on the test diseases, averaged over the two seeds. Bars show 95\% intervals over diseases. Circles are the two seeds.}\label{fig:main}
+\end{figure}
+
+\subsection{The blind model is no better than popularity; the full model beats a simple rule by a small margin}
+Ranking drugs by popularity gives an MRR of \PopMean{}.
+The blind model is not better.
+The difference \Ablind{} minus popularity is \HtwoDiffPooled{} (95\% CI \HtwoCIPooled{}), and the interval includes zero (Table~\ref{tab:controls}, Figure~\ref{fig:forest}).
+Because we set no margin for ``equal'' in advance, we say the blind model is \emph{indistinguishable} from popularity.
+
+The gene-overlap rule gives \RuleMean{}.
+The full model beats it by \HthreeDiffPooled{} (95\% CI \HthreeCIPooled{}).
+The blind model is far below it (\HthreeBlindDiffPooled{}).
+Only the full model wins, so the full model's advantage depends on access to the treatment links.
+The margin is small, though: the full model reaches \AzeroMeanPooled{} and the rule reaches \RuleMean{}.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/table_controls}}
+\caption{Paired differences in MRR against the two baselines, by seed and averaged.}\label{tab:controls}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_forest}
+\caption{Main comparisons as differences in MRR (average of both seeds). The dashed line is zero. The second and third rows are checks described in the text.}\label{fig:forest}
+\end{figure}
+
+\subsection{Is it because drugs become hard to tell apart?}
+Without the treatment edges, two drugs can look identical to the model, because they have the same neighbours in the graph.
+That could hurt the blind model for a reason unrelated to label access.
+We repeat the comparison on the \UniquePairs{} test pairs whose drug has a unique neighbourhood (\UniqueDiseases{} diseases).
+The difference is \UniqueDiffPooled{} (95\% CI \UniqueCIPooled{}), the same as before.
+So this is not the explanation.
+
+\subsection{Contraindications and off-label uses}
+The same pattern holds for the two other relations (Appendix~\ref{app:relations}).
+For contraindications the difference is \ContraDiffPooled{} (95\% CI \ContraCIPooled{}).
+For off-label uses it is \OffDiffPooled{} (95\% CI \OffCIPooled{}).
+
+\section{Why does the blind model fail, and where does the full model work?}
+This section is exploratory.
+We did not plan these analyses before the runs.
+
+\subsection{The blind model learns one ranking for all diseases}
+For each disease we compare the blind model's scores with the model's own average scores over all diseases.
+The rank correlation is \BlindSpearmanA{} for seed 42 and \BlindSpearmanB{} for seed 43, so the scores barely change from disease to disease.
+If we rank every disease with that single average ranking, the MRR is \BlindAgnosticA{} and \BlindAgnosticB{}, about the same as the real scores (\BlindMeanA{} and \BlindMeanB{}).
+For the full model, the single ranking gives only \AzeroAgnosticA{} and \AzeroAgnosticB{}, far below its real score.
+In the blind model's top 10, a few corticosteroids appear for \BlindTopLow{} to \BlindTopHigh{} of the \DiseaseTotal{} diseases (seed 42).
+The blind model has learned a general ``popular drug'' ranking and no more.
+
+\subsection{The full model works where a path exists}
+We group the test pairs by what the graph offers (Table~\ref{tab:routes}, Figure~\ref{fig:routes}).
+A \emph{related-disease path} exists when a neighbouring disease has the same drug as a training treatment.
+A \emph{shared-gene path} exists when the disease and the drug connect to the same gene.
+Where a related-disease path exists (\RouteNearPairs{} pairs), the full model's MRR is \RouteNearAzero{}.
+Where no path exists (\RouteNonePairs{} pairs, \RouteNonePairsPct{}\% of all pairs), it is \RouteNoneAzero{}.
+This fits the picture that the model uses known treatments as steps along paths.
+
+Two more groups matter.
+Drugs that are never used in training are almost impossible to rank (\UseZeroPairs{} pairs, MRR of at most 0.02 for every method).
+For drugs used by 10 or more training diseases, the gene-overlap rule (\UseManyRule{}) is much better than the full model (\UseManyAzero{}).
+Across diseases, the full model is below the rule on \DisBelowRule{} of \DiseaseTotal{} diseases (\DisBelowRulePct{}\%).
+
+\begin{table}[t]
+\centering\small
+\input{generated/table_routes}
+\caption{MRR over test pairs (average of both seeds), by what the graph offers and by how often the drug is used in training. ``Rule'' is the gene-overlap rule.}\label{tab:routes}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_routes}
+\caption{The data of Table~\ref{tab:routes} as bars.}\label{fig:routes}
+\end{figure}
+
+\subsection{Six drugs with no edges crowd the top of the full model's rankings}
+Of the \Candidates{} candidate drugs, \IsolatedFully{} have no edges at all in the full model's graph.
+All six get exactly the same score for each disease, which is what we expect when the model has nothing to tell them apart.
+In the full model this shared score is high.
+It reaches the top 10 for \ReachTopA{}\% (seed 42) and \ReachTopB{}\% (seed 43) of the diseases, and these six drugs hold \TopTenShareA{}\% and \TopTenShareB{}\% of all top-10 places.
+One of them, climbazole, is the top prediction for \TopOneClimbazoleA{} and \TopOneClimbazoleB{} diseases.
+The blind model does not show this problem (Table~\ref{tab:isolated}).
+
+Our rules keep every candidate drug in every ranking, so the main results above include this effect.
+We checked afterwards what happens if the six drugs are removed from the competition (a drug that is a correct answer is never removed).
+The full model improves from \AzeroMeanA{} and \AzeroMeanB{} to \AzeroCleanA{} and \AzeroCleanB{}, and the gap between the two seeds almost disappears.
+The difference to the blind model becomes \HoneCleanDiff{} (95\% CI \HoneCleanCI{}), and the lead over the gene-overlap rule becomes \HthreeCleanDiff{} (95\% CI \HthreeCleanCI{}).
+Even then, the full model reaches only \RouteNoneAzeroClean{} where no path exists.
+None of our conclusions change, but the edge-less drugs clearly distort the rankings.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/table_isolated}}
+\caption{Effect of the six drugs without edges. ``MRR, six drugs removed'' is a check made after the fact.}\label{tab:isolated}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_isolated}
+\caption{Left: share of top-10 places taken by the six edge-less drugs. Right: MRR of the full model with all candidates and with the six drugs removed.}\label{fig:isolated}
+\end{figure}
+
+\subsection{Example diseases}
+Appendix~\ref{app:cases} lists diseases where the full model fails and where the simple rule wins.
+The worst cases are mostly treated by targeted drugs, and the full model often puts the six edge-less drugs at the top for them.
+The rule wins, for example, on the subtypes of ovarian cancer, probably because close relatives in training share a standard treatment.
+Such relatives are common: for \RelativeDirect{}\% of the test pairs the drug is a known treatment of a direct relative of the disease in training, and for \RelativeTwo{}\% of a relative within two steps.
+Both the rule and the full model can use them.
+So neither number is a pure test of finding new treatments.
+
+\section{Discussion}
+
+\paragraph{What the result means.}
+On this benchmark, most of BioPathNet's accuracy comes from the treatments that are already in its graph.
+Take them out of the graph, and the model ranks like a popularity list.
+Leave them in, and the model does best where a related disease already has the drug.
+This does not make the model useless.
+Reusing a treatment from a similar disease is a sensible way to repurpose a drug.
+But a high score on this kind of benchmark should not be read as the discovery of new biology.
+
+\paragraph{What we suggest for future evaluations.}
+\begin{enumerate}[label=(\arabic*)]
+\item Say whether the training treatments are edges of the graph, and report a model without them.
+\item Report simple baselines, such as popularity and a gene-overlap rule, next to the model.
+\item Report results by path type, as in Table~\ref{tab:routes}.
+\item Check for candidate drugs without edges, and report results with and without them.
+\item Hide all nodes of a disease group, including merged nodes.
+\end{enumerate}
+
+\paragraph{Open questions.}
+We did not test other disease areas, other models, or partial removal of treatment links.
+We also did not test models that read text or use other kinds of side information.
+These are natural next steps.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Two training seeds and one data split.} The seeds agree closely, but we cannot say how much results change across splits.
+\item \textbf{One disease area.} We tested cancer diseases only. Other areas may behave differently.
+\item \textbf{A transductive test.} The test diseases, their genes and their other relations stay in the graph. The test does not show how the model would do on a disease that is absent from the graph.
+\item \textbf{The blind model was not tuned.} It uses the settings of the full model. Another recipe might keep more signal, although more training did not help.
+\item \textbf{Exploratory analysis.} The path groups, the example diseases and the removal of edge-less drugs were chosen after the main results.
+\item \textbf{No biological or clinical check.} We measure how the model depends on graph edges, not why a drug works.
+\item \textbf{Simple baselines.} Stronger baselines might do better than ours.
+\item \textbf{Data licences.} The data come from PrimeKG and other sources whose redistribution terms we have not settled. We do not publish the data files.
+\end{itemize}
+
+\section{Conclusion}
+BioPathNet's accuracy on held-out cancer diseases depends almost entirely on the known treatments in its graph.
+Without them, it is no better than a popularity ranking.
+With them, it beats a simple gene-overlap rule by a small margin, and it works best where a related disease already has the same drug.
+We recommend that future work reports a model without label access, simple baselines, and results by path type.
+This paper is a study of model behaviour. It is not medical advice.
+
+\section*{Availability}
+Code, run outputs, analysis scripts and this paper are at \url{https://github.com/Varun1722/biopathnet-plus}.
+The model weights are stored in a Hugging Face repository (\path{Neptunevg/biopathnet-plus}), and their checksums are in the code repository.
+We do not redistribute the data files, because some upstream licences are unresolved. The repository contains the code and checksums needed to rebuild them.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Settings and definitions}\label{app:details}
+
+\paragraph{Model and training.}
+We use the BioPathNet code (commit b051a90) on TorchDrug (commit 6066fbd).
+The model has six NBFNet layers of width 32 with DistMult messages, PNA aggregation, residual links, layer normalisation and relation vectors that depend on the query.
+The loss is binary cross-entropy with 64 sampled wrong drugs of the same type per true pair, and an adversarial temperature of 1.
+The optimiser is Adam with a learning rate of 0.001 and a batch size of 8.
+Each model is trained from scratch.
+The kit is checked against a list of checksums before every run.
+
+\paragraph{The slimmed graph.}
+We drop drug--drug edges, but we keep both directions of every drug--drug edge that touches a drug with no other background connection.
+This rule does not use treatment labels.
+
+\paragraph{Path groups.}
+A test pair (disease, drug) has a related-disease path if some disease linked to the test disease in the graph has the same drug as a training treatment.
+It has a shared-gene path if the disease and the drug are both linked to one gene.
+We checked this definition against the counts used in the study design (450, 164 and 94 validation pairs with a related-disease path, a shared-gene path, and both).
+
+\paragraph{Reproduction.}
+\texttt{scripts/analyze\_results.py} recomputes every number from the saved run outputs.
+It first checks that it can reproduce the comparison files, the baseline scores and the route counts of the study design.
+\texttt{scripts/make\_paper\_assets.py} turns its output into the numbers, tables and figures of this paper.
+
+\section{Other relations}\label{app:relations}
+\begin{table}[h]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/table_relations}}
+\caption{MRR by relation (average of both seeds) and the difference \Afull{} minus \Ablind{}.}\label{tab:relations}
+\end{table}
+
+\section{Example diseases}\label{app:cases}
+\begin{table}[h]
+\centering\footnotesize
+\input{generated/table_cases_worst}
+\caption{The five test diseases where \Afull{} scores lowest (average of both seeds). Ranks are from seed 42.}\label{tab:cases-worst}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\input{generated/table_cases_rule}
+\caption{Top: diseases where the gene-overlap rule beats \Afull{}. Bottom: diseases where \Afull{} beats the rule most. MRR is the average of both seeds for \Afull{}.}\label{tab:cases-rule}
+\end{table}
+
+\end{document}
